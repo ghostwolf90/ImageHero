@@ -1,0 +1,935 @@
+{
+  "ext_name": {
+    "message": "貼圖英雄"
+  },
+  "ext_description": {
+    "message": "在 Google Chat 管理、分類、搜尋與使用已獲授權的本機貼圖，支援 GIF 動畫及 Telegram 貼圖包匯入。"
+  },
+  "action_title": {
+    "message": "貼圖英雄｜Telegram 貼圖包匯入"
+  },
+  "fab_title": {
+    "message": "貼圖（可拖曳移動）"
+  },
+  "size_title": {
+    "message": "送出的貼圖大小（最長邊）"
+  },
+  "size_original": {
+    "message": "原始大小"
+  },
+  "size_256": {
+    "message": "大 256"
+  },
+  "size_160": {
+    "message": "中 160"
+  },
+  "size_120": {
+    "message": "小 120"
+  },
+  "size_80": {
+    "message": "超小 80"
+  },
+  "size_40": {
+    "message": "迷你 40"
+  },
+  "import_menu": {
+    "message": "＋匯入 ▾"
+  },
+  "local_files": {
+    "message": "本機圖片"
+  },
+  "upload_title": {
+    "message": "複製圖片到目前分頁的資料夾"
+  },
+  "telegram_pack": {
+    "message": "Telegram 貼圖包"
+  },
+  "add_folder": {
+    "message": "加入資料夾"
+  },
+  "refresh": {
+    "message": "重新讀取資料夾"
+  },
+  "choose_delete": {
+    "message": "勾選要刪除的貼圖"
+  },
+  "remove_stickers": {
+    "message": "刪除貼圖"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "pick_icon": {
+    "message": "點一張貼圖設為按鈕圖案"
+  },
+  "cancel": {
+    "message": "取消"
+  },
+  "select_stickers": {
+    "message": "點貼圖勾選要刪除的"
+  },
+  "select_all": {
+    "message": "全選"
+  },
+  "delete": {
+    "message": "刪除"
+  },
+  "add_tg_folder": {
+    "message": "加入 TG 資料夾"
+  },
+  "categories": {
+    "message": "貼圖分類"
+  },
+  "recent": {
+    "message": "最近使用"
+  },
+  "appearance": {
+    "message": "主題"
+  },
+  "display_theme": {
+    "message": "顯示主題"
+  },
+  "light": {
+    "message": "淺色"
+  },
+  "dark": {
+    "message": "深色"
+  },
+  "button_icon": {
+    "message": "按鈕圖案"
+  },
+  "emoji_input": {
+    "message": "或貼上任何 emoji"
+  },
+  "apply": {
+    "message": "套用"
+  },
+  "from_sticker": {
+    "message": "從貼圖選…"
+  },
+  "button_background": {
+    "message": "按鈕背景"
+  },
+  "blue_circle": {
+    "message": "藍色圓底"
+  },
+  "transparent": {
+    "message": "透明"
+  },
+  "button_size": {
+    "message": "按鈕大小"
+  },
+  "small": {
+    "message": "小"
+  },
+  "medium": {
+    "message": "中"
+  },
+  "large": {
+    "message": "大"
+  },
+  "terms": {
+    "message": "使用條款"
+  },
+  "reset_button": {
+    "message": "重設按鈕"
+  },
+  "done": {
+    "message": "完成"
+  },
+  "search_keys": {
+    "message": "←→ 選擇　Enter 放入　Esc 取消"
+  },
+  "folder_unsupported": {
+    "message": "這個瀏覽器不支援選資料夾，請用新版 Chrome / Edge"
+  },
+  "moved_old": {
+    "message": "已把 $COUNT$ 張舊貼圖搬到「$FOLDER$」",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "folder_exists": {
+    "message": "「$FOLDER$」已經在面板裡了",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_folder_confirm": {
+    "message": "從面板移除「$FOLDER$」分頁？\n（只是不顯示，資料夾裡的檔案不會被刪）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "disabled": {
+    "message": "貼圖工具已停用"
+  },
+  "unpinned": {
+    "message": "已取消釘選"
+  },
+  "pinned": {
+    "message": "已釘選，會固定在這個分頁最前面"
+  },
+  "resize_warning": {
+    "message": "縮圖失敗，改送原圖"
+  },
+  "composer_missing": {
+    "message": "找不到輸入框，請先點一下聊天輸入框再選貼圖"
+  },
+  "file_missing": {
+    "message": "讀不到這張圖，可能已在資料夾中被刪除"
+  },
+  "inserted": {
+    "message": "已放入輸入框，按 Enter 送出"
+  },
+  "insert_attempt": {
+    "message": "已嘗試放入；若沒出現，請回報給我調整"
+  },
+  "send_size": {
+    "message": "之後送出的貼圖最長邊 $PIXELS$px",
+    "placeholders": {
+      "pixels": {
+        "content": "$1"
+      }
+    }
+  },
+  "send_original": {
+    "message": "之後送出原始大小"
+  },
+  "icon_too_large": {
+    "message": "這張圖太大了，換一張試試"
+  },
+  "icon_set": {
+    "message": "已設為按鈕圖案"
+  },
+  "settings_failed": {
+    "message": "設定失敗：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "selected_count": {
+    "message": "已選 $COUNT$ 張",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "delete_count": {
+    "message": "刪除 $COUNT$ 張",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted_result": {
+    "message": "已刪除 $COUNT$ 張$FAILURE_SUMMARY$（滑鼠在面板上按 Ctrl+Z 可復原）",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "failure_summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleted_failed": {
+    "message": "，$COUNT$ 張失敗",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restored": {
+    "message": "已復原 $COUNT$ 張",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_remove_hint": {
+    "message": "$FOLDER$（右鍵：從面板移除）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_grant_hint": {
+    "message": "$FOLDER$（點擊授權）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "permission_denied": {
+    "message": "沒有取得授權"
+  },
+  "refresh_failed": {
+    "message": "無法更新貼圖，請稍後再試"
+  },
+  "tg_folder": {
+    "message": "TG 貼圖資料夾：$FOLDER$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "empty_library": {
+    "message": "透過「＋匯入」加入一個放貼圖的資料夾\n之後直接在電腦上的資料夾裡新增、刪除圖片就好\n可以加很多個，每個資料夾一個分頁"
+  },
+  "needs_permission": {
+    "message": "需要授權讀取「$FOLDER$」",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "authorize": {
+    "message": "授權"
+  },
+  "folder_unreadable": {
+    "message": "讀不到「$FOLDER$」（可能被移動或刪除了）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_tab": {
+    "message": "從面板移除這個分頁"
+  },
+  "empty_folder": {
+    "message": "「$FOLDER$」裡還沒有圖片\n把圖片丟進那個資料夾，或按「＋匯入」選擇本機圖片",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "add_folder_first": {
+    "message": "請先按「＋匯入」→「加入資料夾」"
+  },
+  "image_name": {
+    "message": "圖片"
+  },
+  "saved_count": {
+    "message": "已存 $COUNT$ 張到「$FOLDER$」",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "search_query": {
+    "message": "貼圖：$QUERY$",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "choose_tg_root": {
+    "message": "請選擇貼圖根目錄「$FOLDER$」",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "opening_tg": {
+    "message": "正在開啟 Telegram 貼圖匯入…"
+  },
+  "open_failed_reload": {
+    "message": "無法開啟匯入頁，請重新載入擴充功能"
+  },
+  "open_failed_refresh": {
+    "message": "無法開啟匯入頁，請重新整理 Google Chat"
+  },
+  "terms_open_failed": {
+    "message": "無法開啟使用條款"
+  },
+  "refresh_page": {
+    "message": "請重新整理網頁"
+  },
+  "emoji_required": {
+    "message": "先在框裡貼上一個 emoji"
+  },
+  "no_stickers_delete": {
+    "message": "這個分頁沒有貼圖可以刪"
+  },
+  "delete_confirm": {
+    "message": "確定從「$FOLDER$」刪除這 $COUNT$ 張貼圖？",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "startup_failed": {
+    "message": "貼圖工具啟動失敗"
+  },
+  "reload_notice": {
+    "message": "貼圖工具已更新，點此重新整理"
+  },
+  "operation_failed": {
+    "message": "貼圖工具操作失敗"
+  },
+  "folder_setting_cancel": {
+    "message": "資料夾設定已取消"
+  },
+  "consent_required": {
+    "message": "貼圖工具尚未啟用，請先閱讀並同意使用條款。"
+  },
+  "read_terms": {
+    "message": "閱讀使用條款"
+  },
+  "open_terms_toolbar": {
+    "message": "無法開啟條款，請從 Chrome 擴充功能圖示進入。"
+  },
+  "open_terms_refresh": {
+    "message": "無法開啟條款，請重新整理網頁。"
+  },
+  "terms_read_end": {
+    "message": "已到達文末，請勾選同意後啟用。"
+  },
+  "continue_tg": {
+    "message": "前往 Telegram 匯入"
+  },
+  "close_terms": {
+    "message": "關閉條款頁"
+  },
+  "accepted": {
+    "message": "已同意本版本條款，貼圖工具已啟用。"
+  },
+  "consent_save_failed": {
+    "message": "無法儲存同意紀錄，請再試一次。"
+  },
+  "consent_declined": {
+    "message": "尚未同意條款，貼圖功能保持停用。你可以關閉此頁。"
+  },
+  "consent_already": {
+    "message": "此 Chrome 設定檔已同意本版本條款。"
+  },
+  "open_tg_failed": {
+    "message": "無法開啟 Telegram 匯入頁"
+  },
+  "pack_link_invalid": {
+    "message": "請輸入 Telegram 貼圖包連結（t.me/addstickers/名稱）"
+  },
+  "pack_name_invalid": {
+    "message": "貼圖包名稱無效"
+  },
+  "folder_settings_read": {
+    "message": "無法讀取資料夾設定"
+  },
+  "tg_settings_save": {
+    "message": "無法儲存 Telegram 設定"
+  },
+  "tg_settings_cancel": {
+    "message": "Telegram 設定已取消"
+  },
+  "token_invalid": {
+    "message": "請輸入有效的 Telegram Bot Token"
+  },
+  "token_remembered": {
+    "message": "已記住 Token，下次會自動帶入。"
+  },
+  "token_session": {
+    "message": "Token 已保留於目前工作階段。"
+  },
+  "token_cleared": {
+    "message": "已清除 Token。"
+  },
+  "token_forgotten": {
+    "message": "已取消記住 Token，目前工作階段仍可使用。"
+  },
+  "redacted": {
+    "message": "[已遮蔽]"
+  },
+  "category_invalid": {
+    "message": "請輸入有效的分類資料夾名稱"
+  },
+  "folder_rw_required": {
+    "message": "需要貼圖資料夾的讀寫權限"
+  },
+  "tg_connection_failed": {
+    "message": "無法連線至 Telegram API"
+  },
+  "token_unauthorized": {
+    "message": "Bot Token 無效，請檢查 BotFather 提供的 Token"
+  },
+  "pack_not_found": {
+    "message": "找不到此貼圖包，請檢查網址"
+  },
+  "tg_http_error": {
+    "message": "Telegram API 錯誤 (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "tg_response_error": {
+    "message": "Telegram API 回傳錯誤"
+  },
+  "tg_file_path_invalid": {
+    "message": "Telegram 檔案路徑不正確"
+  },
+  "file_too_large": {
+    "message": "貼圖檔案過大"
+  },
+  "download_failed": {
+    "message": "無法下載貼圖"
+  },
+  "download_http": {
+    "message": "下載失敗 (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "data_too_large": {
+    "message": "貼圖資料過大"
+  },
+  "unsupported_dimensions": {
+    "message": "不支援的貼圖尺寸（$WIDTH$ × $HEIGHT$）",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "video_decode": {
+    "message": "影片解碼失敗"
+  },
+  "video_duration": {
+    "message": "影片時間不正確"
+  },
+  "tgs_duration": {
+    "message": "不支援的 TGS 動畫長度"
+  },
+  "tgs_resources": {
+    "message": "TGS 含不支援的外部資源"
+  },
+  "tgs_timeout": {
+    "message": "TGS 動畫解碼逾時"
+  },
+  "tgs_decode_failed": {
+    "message": "TGS 動畫解碼失敗"
+  },
+  "tgs_canvas": {
+    "message": "TGS 畫布無法建立"
+  },
+  "rights_required": {
+    "message": "請先確認此貼圖包的使用授權。"
+  },
+  "import_preparing": {
+    "message": "準備匯入…"
+  },
+  "pack_empty": {
+    "message": "此貼圖包沒有貼圖"
+  },
+  "import_progress": {
+    "message": "正在匯入「$FOLDER$」 $CURRENT$ / $TOTAL$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "current": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "invalid_sticker_id": {
+    "message": "貼圖識別資訊不正確"
+  },
+  "import_item_error": {
+    "message": "第 $INDEX$ 張：$ERROR$",
+    "placeholders": {
+      "index": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "import_complete": {
+    "message": "匯入完成（$DIRECTORY$/$FOLDER$）：新增 $ADDED$ 張、略過 $SKIPPED$ 張、失敗 $FAILED$ 張。回到 Google Chat 按 ⟳ 更新；首次使用請加入貼圖根目錄。",
+    "placeholders": {
+      "directory": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      },
+      "added": {
+        "content": "$3"
+      },
+      "skipped": {
+        "content": "$4"
+      },
+      "failed": {
+        "content": "$5"
+      }
+    }
+  },
+  "import_stopped": {
+    "message": "已停止：新增 $ADDED$ 張、略過 $SKIPPED$ 張、失敗 $FAILED$ 張。",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "匯入失敗：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "token_already": {
+    "message": "已記住 Token。"
+  },
+  "token_loaded": {
+    "message": "已帶入目前工作階段的 Token。"
+  },
+  "token_read_failed": {
+    "message": "無法讀取已儲存的 Token，請重新輸入。"
+  },
+  "token_save_hint": {
+    "message": "按「儲存 Token」或匯入貼圖包即可記住。"
+  },
+  "locale_language": {
+    "message": "zh-Hant"
+  },
+  "tg_page": {
+    "message": "Telegram 貼圖包匯入"
+  },
+  "tg_intro": {
+    "message": "下載整組貼圖到本機，回到 Google Chat 即可搜尋及傳送。"
+  },
+  "pack_label": {
+    "message": "貼圖包網址或名稱"
+  },
+  "pack_placeholder": {
+    "message": "https://t.me/addstickers/你的貼圖包名稱"
+  },
+  "remember_token": {
+    "message": "記住 Token（此 Chrome 設定檔）"
+  },
+  "save_token": {
+    "message": "儲存 Token"
+  },
+  "clear_token": {
+    "message": "清除 Token"
+  },
+  "token_from": {
+    "message": "從"
+  },
+  "token_help": {
+    "message": "取得 Token。勾選並儲存或匯入後，下次會自動帶入；取消勾選僅保留於目前工作階段。記住的 Token 儲存在本機擴充功能內，未另外加密。請勿在共用電腦記住 Token，亦勿使用存取重要聊天的 Bot。"
+  },
+  "root_folder": {
+    "message": "貼圖根目錄"
+  },
+  "no_root": {
+    "message": "尚未選擇 stickers 資料夾"
+  },
+  "choose_folder": {
+    "message": "選擇資料夾"
+  },
+  "category_placeholder": {
+    "message": "自動分類（也可輸入 TGS3）"
+  },
+  "category_help": {
+    "message": "留空會自動搜尋已匯入的貼圖包分類，找不到時建立新的資料夾。也可以選擇既有分類或輸入自訂名稱。"
+  },
+  "rights_confirm": {
+    "message": "我確認此貼圖包已取得下載、轉換及跨服務使用的合法授權，且內容符合相關平台規範。"
+  },
+  "import_button": {
+    "message": "一鍵匯入貼圖包"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "root_help": {
+    "message": "第一次請選擇自己的專用貼圖資料夾（例如 stickers）作為根目錄。Google Chat 加入同一根目錄後，每個子資料夾會自動顯示為獨立分頁。重複匯入會略過已完成的檔案。"
+  },
+  "view_terms": {
+    "message": "查看使用條款與免責聲明"
+  },
+  "privacy": {
+    "message": "隱私政策"
+  },
+  "terms_title": {
+    "message": "貼圖工具｜使用條款與免責聲明"
+  },
+  "terms_heading": {
+    "message": "使用條款與免責聲明"
+  },
+  "terms_version": {
+    "message": "貼圖英雄 · 條款版本"
+  },
+  "terms_intro": {
+    "message": "啟用前，請閱讀下列完整條款，確認你了解工具的功能與使用責任。"
+  },
+  "terms_full": {
+    "message": "使用條款全文"
+  },
+  "terms_end": {
+    "message": "條款全文結束"
+  },
+  "terms_scroll": {
+    "message": "請捲動至條款全文底部。"
+  },
+  "terms_agree": {
+    "message": "我已閱讀並理解以上條款，並同意遵守。"
+  },
+  "terms_accept": {
+    "message": "同意並啟用"
+  },
+  "terms_decline": {
+    "message": "不同意"
+  },
+  "terms_h1": {
+    "message": "1. 工具性質及適用範圍"
+  },
+  "terms_p1": {
+    "message": "本工具為非官方、獨立的本機圖片及貼圖管理工具，提供資料夾管理、圖片轉換與透過 Google Chat 原生訊息介面插入圖片的功能。它不代表 Google、Telegram 或任何雇主，亦不聲稱已獲該等單位背書、審核或核准。"
+  },
+  "terms_h2": {
+    "message": "2. 遵守法令、組織規範及他人權利"
+  },
+  "terms_p2": {
+    "message": "使用者應自行確認使用及安裝本工具符合適用法令、公司資訊安全與職場守則、Google Workspace 管理設定及相關服務條款。不得使用本工具規避管理員設定、組織禁止事項或存取權限。"
+  },
+  "terms_p3": {
+    "message": "禁止利用本工具進行職場霸凌、騷擾、恐嚇、歧視、羞辱他人、散布不實資訊、侵害名譽、隱私、肖像權、著作權或違法利用個人資料。禁止使用本工具下載、散布或傳送非法、露骨色情或其他違反適用平台規範的素材。不得擅自蒐集、製作、使用或傳送足以識別他人的圖像、照片及相關個人資料。"
+  },
+  "terms_h3": {
+    "message": "3. 貼圖來源與使用授權"
+  },
+  "terms_p4": {
+    "message": "使用者應確認所選取、下載、匯入、轉換及傳送的圖片具有相應的使用權或法律依據。公開可取得、免費下載或已購買的貼圖，可能仍受授權範圍限制。使用者應取得適當授權並遵守來源服務的條款。下載功能本身不授予任何第三方素材的使用權。"
+  },
+  "terms_h4": {
+    "message": "4. 傳送內容及使用者責任"
+  },
+  "terms_p5": {
+    "message": "貼圖選擇與傳送由使用者自行操作。傳送前應確認內容、接收者、對話情境及圖像權利；若發現誤用或疑似侵權，應停止相關使用並依適用規範處理。使用者就自身行為依法承擔相應責任。"
+  },
+  "terms_h5": {
+    "message": "5. 資料與權限"
+  },
+  "terms_p6": {
+    "message": "本工具在 Chrome 的本機儲存空間保留設定、使用條款同意版本及時間、最近使用與釘選資訊，以及使用者核准的資料夾控制代碼。選擇資料夾後，工具可在授權範圍內讀取、新增、寫入或刪除貼圖。Google Chat 面板的資料夾控制代碼存放於 chat.google.com 的網站原點 IndexedDB，Telegram 匯入使用擴充功能原點 IndexedDB；請只選擇專用貼圖資料夾，勿授權包含其他私人或公司文件的目錄。"
+  },
+  "terms_p7": {
+    "message": "Telegram 貼圖匯入會使用所輸入的 Bot Token 向 Telegram 官方 API 請求貼圖包，Token 預設僅保留於目前 Chrome 工作階段。只有使用者勾選記住並儲存或匯入時，才會在目前 Chrome 設定檔的擴充功能本機資料庫保留 Token，供重新啟動後使用；長期保存的 Token 未另外以應用程式密碼加密。使用者可隨時取消記住或清除 Token。圖片在本機轉換；經使用者選擇傳送的圖片會透過 Google Chat 原生訊息介面交由其服務處理。本工具未設置開發者的集中式聊天紀錄、統計或同意紀錄收集服務。分號搜尋只處理目前輸入框內的搜尋關鍵字，用於本機圖片匹配。詳見"
+  },
+  "terms_h6": {
+    "message": "6. 功能限制及責任範圍"
+  },
+  "terms_p8": {
+    "message": "本工具依現況提供。其功能可能因瀏覽器、第三方服務或管理政策變更而失效，使用者應自行確認適用性並備份重要圖片。"
+  },
+  "terms_p9": {
+    "message": "工具提供者及使用者均應依其實際行為和適用法律承擔各自應負的責任。於法律容許的範圍內，提供者不為與其行為無關且由使用者自行造成的損害承擔責任。本聲明不排除依法不得免除的責任，也不影響使用者及第三人依法享有的權利。"
+  },
+  "terms_h7": {
+    "message": "7. 同意與停止使用"
+  },
+  "terms_p10": {
+    "message": "勾選並按下同意後，本版本條款的同意紀錄將儲存在目前 Chrome 設定檔。若不同意，貼圖功能保持停用。條款重大變更時將要求重新閱讀與同意；使用者可隨時停用或移除擴充功能。"
+  },
+  "privacy_title": {
+    "message": "貼圖英雄｜隱私政策"
+  },
+  "privacy_subtitle": {
+    "message": "貼圖英雄 · Google Chat 貼圖助手"
+  },
+  "privacy_version": {
+    "message": "政策版本 1.3 · 適用於擴充功能 v1.0.4"
+  },
+  "privacy_h1": {
+    "message": "我們處理的資料"
+  },
+  "privacy_p1": {
+    "message": "本工具提供本機圖片管理、搜尋、格式轉換和 Google Chat 貼圖插入功能。只有在您選擇專用貼圖資料夾並授權後，才會讀取所選資料夾與第一層子資料夾的圖檔和檔名。工具記住您所選的資料夾、分類、主題、按鈕圖案、釘選、最近使用、大小與條款同意資訊。選取的圖片可複製至目前貼圖資料夾，或在確認後從該資料夾刪除。 英雄任務的每日進度、使用及匯入次數、命定貼圖的本機識別資訊、經驗值及成就僅儲存在目前 Chrome 設定檔，不會傳送至開發者。"
+  },
+  "privacy_p2": {
+    "message": "在 Google Chat 輸入分號與關鍵字時，工具讀取目前輸入框中的搜尋字串，僅用於本機貼圖匹配。圖片的轉換與縮放也於本機執行。您點選的圖片會使用 Google Chat 的原生訊息介面置入輸入框，您自行決定是否傳送。"
+  },
+  "privacy_h2": {
+    "message": "Telegram 匯入與 Token"
+  },
+  "privacy_p3a": {
+    "message": "在您明確操作 Telegram 貼圖包匯入時，工具會向"
+  },
+  "privacy_p3b": {
+    "message": "發送您提供的 Bot Token、貼圖包名稱及必要檔案識別資訊，以取得已確認具有使用授權的貼圖。請僅使用自己的專用 Bot，並妥善保護 Token。Token 預設只保存於 Chrome 工作階段。如您勾選記住並儲存或匯入，Token 會保存在擴充功能原點的本機 IndexedDB，尚未另以應用程式密碼加密。您可取消記住或按「清除 Token」移除保存資訊。"
+  },
+  "privacy_h3": {
+    "message": "儲存與保存期限"
+  },
+  "privacy_p4": {
+    "message": "設定保存於目前 Chrome 設定檔，Google Chat 資料夾控制代碼保存在 chat.google.com 網站原點的 IndexedDB，Telegram 匯入的資料夾控制代碼保存在擴充功能原點的 IndexedDB。請僅選擇專用貼圖資料夾。已下載或新增的圖片保存在您選擇的本機資料夾，直到您自行刪除。清除 Token、移除資料夾分頁、移除擴充功能或清除相關網站資料均可管理保存資訊。解除安裝不會刪除您的本機圖檔。"
+  },
+  "privacy_h4": {
+    "message": "資料傳輸、第三方與安全"
+  },
+  "privacy_p5": {
+    "message": "此版本沒有由開發者營運的資料接收伺服器、分析或廣告程式。Google Chat 處理您透過訊息介面加入及選擇傳送的圖片。Telegram 處理使用者啟動的貼圖下載請求；該連線使用 HTTPS。相關第三方服務的資料處理由其各自的政策規範。工具不出售使用者資料，也不將資料用於個人化廣告。"
+  },
+  "google_privacy": {
+    "message": "Google 隱私權政策"
+  },
+  "tg_privacy": {
+    "message": "Telegram 隱私權政策"
+  },
+  "privacy_p6a": {
+    "message": "本擴充功能使用者資料的處理遵循"
+  },
+  "privacy_p6b": {
+    "message": "及其 Limited Use 要求，資料只用於提供已揭露的貼圖管理、匯入、聊天插入及英雄任務功能。"
+  },
+  "privacy_h5": {
+    "message": "聯絡與更新"
+  },
+  "privacy_p7": {
+    "message": "您可在 Chrome 線上應用程式商店的本擴充功能頁面，使用發布者提供的支援聯絡方式提出資料處理或權限疑問。若資料處理有重大變更，工具會揭露變更並要求同意新版條款。"
+  },
+  "full_stop": {
+    "message": "。"
+  },
+  "hero_title": {
+    "message": "英雄任務"
+  },
+  "hero_back": {
+    "message": "貼圖"
+  },
+  "hero_daily": {
+    "message": "每日任務"
+  },
+  "hero_badges": {
+    "message": "成就圖鑑"
+  },
+  "hero_loading": {
+    "message": "正在讀取任務…"
+  },
+  "hero_progress": {
+    "message": "今日進度 $value$/2",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_reset": {
+    "message": "每日 00:00 刷新"
+  },
+  "hero_warmup": {
+    "message": "今日熱身"
+  },
+  "hero_warmup_detail": {
+    "message": "使用 3 次貼圖"
+  },
+  "hero_fate": {
+    "message": "今日命定貼圖"
+  },
+  "hero_fate_missing": {
+    "message": "貼圖目前無法讀取"
+  },
+  "hero_use": {
+    "message": "使用"
+  },
+  "hero_collect": {
+    "message": "小小收藏家"
+  },
+  "hero_collect_detail": {
+    "message": "匯入 1 張新貼圖"
+  },
+  "hero_reward": {
+    "message": "完成任一任務 +20 XP"
+  },
+  "hero_earned": {
+    "message": "今日已獲得 $value$ XP",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_bonus_reward": {
+    "message": "兩項皆完成再 +10 XP"
+  },
+  "hero_all_done": {
+    "message": "今日任務全數完成！"
+  },
+  "hero_badge_first": {
+    "message": "冒險啟程"
+  },
+  "hero_badge_week": {
+    "message": "七日英雄"
+  },
+  "hero_badge_chat": {
+    "message": "百次貼圖"
+  },
+  "hero_badge_collector": {
+    "message": "收藏達人"
+  },
+  "hero_badge_fate": {
+    "message": "命定之星"
+  },
+  "hero_badge_master": {
+    "message": "貼圖宗師"
+  },
+  "hero_unlocked": {
+    "message": "已解鎖"
+  },
+  "hero_switch": {
+    "message": "改為收藏"
+  }
+}

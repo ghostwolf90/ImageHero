@@ -1,0 +1,935 @@
+{
+  "ext_name": {
+    "message": "スタンプヒーロー"
+  },
+  "ext_description": {
+    "message": "Google Chat で許諾済みのローカルスタンプを整理・検索・利用。GIF と Telegram スタンプパックの取り込みに対応。"
+  },
+  "action_title": {
+    "message": "スタンプヒーロー｜Telegram スタンプの取り込み"
+  },
+  "fab_title": {
+    "message": "スタンプ（ドラッグで移動）"
+  },
+  "size_title": {
+    "message": "送信するスタンプのサイズ（長辺）"
+  },
+  "size_original": {
+    "message": "原寸"
+  },
+  "size_256": {
+    "message": "大 256"
+  },
+  "size_160": {
+    "message": "中 160"
+  },
+  "size_120": {
+    "message": "小 120"
+  },
+  "size_80": {
+    "message": "特小 80"
+  },
+  "size_40": {
+    "message": "ミニ 40"
+  },
+  "import_menu": {
+    "message": "＋取り込み ▾"
+  },
+  "local_files": {
+    "message": "ローカル画像"
+  },
+  "upload_title": {
+    "message": "現在のフォルダーに画像をコピー"
+  },
+  "telegram_pack": {
+    "message": "Telegram スタンプパック"
+  },
+  "add_folder": {
+    "message": "フォルダーを追加"
+  },
+  "refresh": {
+    "message": "フォルダーを再読み込み"
+  },
+  "choose_delete": {
+    "message": "削除するスタンプを選択"
+  },
+  "remove_stickers": {
+    "message": "スタンプを削除"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "pick_icon": {
+    "message": "ボタンのアイコンにするスタンプを選択"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "select_stickers": {
+    "message": "削除するスタンプを選択"
+  },
+  "select_all": {
+    "message": "すべて選択"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "add_tg_folder": {
+    "message": "TG フォルダーを追加"
+  },
+  "categories": {
+    "message": "スタンプの分類"
+  },
+  "recent": {
+    "message": "最近使用"
+  },
+  "appearance": {
+    "message": "テーマ"
+  },
+  "display_theme": {
+    "message": "表示テーマ"
+  },
+  "light": {
+    "message": "ライト"
+  },
+  "dark": {
+    "message": "ダーク"
+  },
+  "button_icon": {
+    "message": "ボタンアイコン"
+  },
+  "emoji_input": {
+    "message": "絵文字を貼り付け"
+  },
+  "apply": {
+    "message": "適用"
+  },
+  "from_sticker": {
+    "message": "スタンプから選択…"
+  },
+  "button_background": {
+    "message": "ボタンの背景"
+  },
+  "blue_circle": {
+    "message": "青い丸"
+  },
+  "transparent": {
+    "message": "透明"
+  },
+  "button_size": {
+    "message": "ボタンサイズ"
+  },
+  "small": {
+    "message": "小"
+  },
+  "medium": {
+    "message": "中"
+  },
+  "large": {
+    "message": "大"
+  },
+  "terms": {
+    "message": "利用規約"
+  },
+  "reset_button": {
+    "message": "ボタンをリセット"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "search_keys": {
+    "message": "←→ 選択・Enter 挿入・Esc キャンセル"
+  },
+  "folder_unsupported": {
+    "message": "フォルダー選択に対応していません。最新版の Chrome または Edge を使用してください。"
+  },
+  "moved_old": {
+    "message": "以前のスタンプ $COUNT$ 枚を「$FOLDER$」に移動しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "folder_exists": {
+    "message": "「$FOLDER$」はすでにパネルにあります。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_folder_confirm": {
+    "message": "「$FOLDER$」をパネルから外しますか？\nフォルダー内のファイルは削除されません。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "disabled": {
+    "message": "スタンプヒーローは無効です。"
+  },
+  "unpinned": {
+    "message": "ピン留めを解除しました。"
+  },
+  "pinned": {
+    "message": "この分類の先頭にピン留めしました。"
+  },
+  "resize_warning": {
+    "message": "縮小できないため原寸画像を使用します。"
+  },
+  "composer_missing": {
+    "message": "チャット入力欄をクリックしてからスタンプを選択してください。"
+  },
+  "file_missing": {
+    "message": "画像を読み込めません。削除された可能性があります。"
+  },
+  "inserted": {
+    "message": "入力欄に挿入しました。Enter で送信できます。"
+  },
+  "insert_attempt": {
+    "message": "挿入を試みました。表示されない場合はサポートにご連絡ください。"
+  },
+  "send_size": {
+    "message": "以降のスタンプは長辺 $PIXELS$ px です。",
+    "placeholders": {
+      "pixels": {
+        "content": "$1"
+      }
+    }
+  },
+  "send_original": {
+    "message": "以降は原寸サイズで送信します。"
+  },
+  "icon_too_large": {
+    "message": "画像が大きすぎます。別の画像を選択してください。"
+  },
+  "icon_set": {
+    "message": "ボタンアイコンを変更しました。"
+  },
+  "settings_failed": {
+    "message": "設定に失敗しました：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "selected_count": {
+    "message": "$COUNT$ 枚選択中",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "delete_count": {
+    "message": "$COUNT$ 枚を削除",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted_result": {
+    "message": "$COUNT$ 枚を削除しました$FAILURE_SUMMARY$。パネル上で Ctrl+Z を押すと元に戻せます。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "failure_summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleted_failed": {
+    "message": "、$COUNT$ 枚失敗",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restored": {
+    "message": "$COUNT$ 枚を復元しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_remove_hint": {
+    "message": "$FOLDER$（右クリックでパネルから削除）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_grant_hint": {
+    "message": "$FOLDER$（クリックして許可）",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "permission_denied": {
+    "message": "アクセスが許可されていません。"
+  },
+  "refresh_failed": {
+    "message": "スタンプを更新できません。しばらくしてからお試しください。"
+  },
+  "tg_folder": {
+    "message": "TG スタンプフォルダー：$FOLDER$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "empty_library": {
+    "message": "「＋取り込み」からスタンプフォルダーを追加してください。\n後からフォルダー内で画像の追加や削除ができます。\n複数のフォルダーをタブとして追加できます。"
+  },
+  "needs_permission": {
+    "message": "「$FOLDER$」を読み取る権限が必要です。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "authorize": {
+    "message": "許可"
+  },
+  "folder_unreadable": {
+    "message": "「$FOLDER$」を読み込めません。移動または削除された可能性があります。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_tab": {
+    "message": "このタブをパネルから外す"
+  },
+  "empty_folder": {
+    "message": "「$FOLDER$」に画像がありません。\nフォルダーに画像を入れるか、「＋取り込み」のローカル画像を選択してください。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "add_folder_first": {
+    "message": "先に「＋取り込み」→「フォルダーを追加」を選択してください。"
+  },
+  "image_name": {
+    "message": "画像"
+  },
+  "saved_count": {
+    "message": "$COUNT$ 枚を「$FOLDER$」に保存しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "search_query": {
+    "message": "スタンプ：$QUERY$",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "choose_tg_root": {
+    "message": "スタンプのルートフォルダー「$FOLDER$」を選択してください。",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "opening_tg": {
+    "message": "Telegram スタンプの取り込みを開いています…"
+  },
+  "open_failed_reload": {
+    "message": "取り込み画面を開けません。拡張機能を再読み込みしてください。"
+  },
+  "open_failed_refresh": {
+    "message": "取り込み画面を開けません。Google Chat を再読み込みしてください。"
+  },
+  "terms_open_failed": {
+    "message": "利用規約を開けません。"
+  },
+  "refresh_page": {
+    "message": "ページを再読み込みしてください。"
+  },
+  "emoji_required": {
+    "message": "先に絵文字を入力してください。"
+  },
+  "no_stickers_delete": {
+    "message": "このタブに削除できるスタンプはありません。"
+  },
+  "delete_confirm": {
+    "message": "「$FOLDER$」から $COUNT$ 枚のスタンプを削除しますか？",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "startup_failed": {
+    "message": "スタンプヒーローの起動に失敗しました。"
+  },
+  "reload_notice": {
+    "message": "スタンプヒーローが更新されました。クリックして再読み込み。"
+  },
+  "operation_failed": {
+    "message": "スタンプヒーローの操作に失敗しました。"
+  },
+  "folder_setting_cancel": {
+    "message": "フォルダー設定がキャンセルされました。"
+  },
+  "consent_required": {
+    "message": "スタンプヒーローは無効です。利用規約を読み、同意してください。"
+  },
+  "read_terms": {
+    "message": "利用規約を読む"
+  },
+  "open_terms_toolbar": {
+    "message": "利用規約を開けません。Chrome の拡張機能アイコンから開いてください。"
+  },
+  "open_terms_refresh": {
+    "message": "利用規約を開けません。ページを再読み込みしてください。"
+  },
+  "terms_read_end": {
+    "message": "末尾まで読みました。同意欄にチェックを入れて有効にしてください。"
+  },
+  "continue_tg": {
+    "message": "Telegram 取り込みへ進む"
+  },
+  "close_terms": {
+    "message": "規約を閉じる"
+  },
+  "accepted": {
+    "message": "利用規約に同意しました。スタンプヒーローが有効になりました。"
+  },
+  "consent_save_failed": {
+    "message": "同意を保存できません。もう一度お試しください。"
+  },
+  "consent_declined": {
+    "message": "利用規約に同意していないため、ツールは無効のままです。このページを閉じることができます。"
+  },
+  "consent_already": {
+    "message": "この Chrome プロファイルは現在の規約に同意済みです。"
+  },
+  "open_tg_failed": {
+    "message": "Telegram 取り込み画面を開けません。"
+  },
+  "pack_link_invalid": {
+    "message": "Telegram スタンプパックのリンク（t.me/addstickers/名前）を入力してください。"
+  },
+  "pack_name_invalid": {
+    "message": "スタンプパック名が無効です。"
+  },
+  "folder_settings_read": {
+    "message": "フォルダー設定を読み込めません。"
+  },
+  "tg_settings_save": {
+    "message": "Telegram 設定を保存できません。"
+  },
+  "tg_settings_cancel": {
+    "message": "Telegram 設定がキャンセルされました。"
+  },
+  "token_invalid": {
+    "message": "有効な Telegram Bot トークンを入力してください。"
+  },
+  "token_remembered": {
+    "message": "トークンを保存しました。次回は自動入力されます。"
+  },
+  "token_session": {
+    "message": "現在のセッションにトークンを保存しました。"
+  },
+  "token_cleared": {
+    "message": "トークンを消去しました。"
+  },
+  "token_forgotten": {
+    "message": "トークンの永続保存を解除しました。現在のセッションでは引き続き利用できます。"
+  },
+  "redacted": {
+    "message": "[非表示]"
+  },
+  "category_invalid": {
+    "message": "有効な分類フォルダー名を入力してください。"
+  },
+  "folder_rw_required": {
+    "message": "スタンプフォルダーの読み書き権限が必要です。"
+  },
+  "tg_connection_failed": {
+    "message": "Telegram API に接続できません。"
+  },
+  "token_unauthorized": {
+    "message": "Bot トークンが無効です。BotFather のトークンを確認してください。"
+  },
+  "pack_not_found": {
+    "message": "スタンプパックが見つかりません。リンクを確認してください。"
+  },
+  "tg_http_error": {
+    "message": "Telegram API エラー（HTTP $STATUS$）",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "tg_response_error": {
+    "message": "Telegram API がエラーを返しました。"
+  },
+  "tg_file_path_invalid": {
+    "message": "Telegram のファイルパスが無効です。"
+  },
+  "file_too_large": {
+    "message": "スタンプファイルが大きすぎます。"
+  },
+  "download_failed": {
+    "message": "スタンプをダウンロードできません。"
+  },
+  "download_http": {
+    "message": "ダウンロードに失敗しました（HTTP $STATUS$）",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "data_too_large": {
+    "message": "スタンプデータが大きすぎます。"
+  },
+  "unsupported_dimensions": {
+    "message": "対応していないスタンプサイズです（$WIDTH$ × $HEIGHT$）。",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "video_decode": {
+    "message": "動画のデコードに失敗しました。"
+  },
+  "video_duration": {
+    "message": "動画の長さが無効です。"
+  },
+  "tgs_duration": {
+    "message": "対応していない TGS アニメーションの長さです。"
+  },
+  "tgs_resources": {
+    "message": "TGS に対応していない外部リソースが含まれています。"
+  },
+  "tgs_timeout": {
+    "message": "TGS のデコードがタイムアウトしました。"
+  },
+  "tgs_decode_failed": {
+    "message": "TGS のデコードに失敗しました。"
+  },
+  "tgs_canvas": {
+    "message": "TGS のキャンバスを作成できません。"
+  },
+  "rights_required": {
+    "message": "先にスタンプパックの使用許諾を確認してください。"
+  },
+  "import_preparing": {
+    "message": "取り込みを準備しています…"
+  },
+  "pack_empty": {
+    "message": "このパックにスタンプがありません。"
+  },
+  "import_progress": {
+    "message": "「$FOLDER$」を取り込み中 $CURRENT$ / $TOTAL$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "current": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "invalid_sticker_id": {
+    "message": "スタンプの識別情報が無効です。"
+  },
+  "import_item_error": {
+    "message": "$INDEX$ 枚目：$ERROR$",
+    "placeholders": {
+      "index": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "import_complete": {
+    "message": "取り込み完了（$DIRECTORY$/$FOLDER$）：追加 $ADDED$ 枚、スキップ $SKIPPED$ 枚、失敗 $FAILED$ 枚。Google Chat で更新してください。初回はルートフォルダーを追加してください。",
+    "placeholders": {
+      "directory": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      },
+      "added": {
+        "content": "$3"
+      },
+      "skipped": {
+        "content": "$4"
+      },
+      "failed": {
+        "content": "$5"
+      }
+    }
+  },
+  "import_stopped": {
+    "message": "停止：追加 $ADDED$ 枚、スキップ $SKIPPED$ 枚、失敗 $FAILED$ 枚。",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "取り込み失敗：$ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "token_already": {
+    "message": "トークンを保存済みです。"
+  },
+  "token_loaded": {
+    "message": "現在のセッションからトークンを復元しました。"
+  },
+  "token_read_failed": {
+    "message": "保存したトークンを読み込めません。再入力してください。"
+  },
+  "token_save_hint": {
+    "message": "「トークンを保存」またはパック取り込みで保存します。"
+  },
+  "locale_language": {
+    "message": "ja"
+  },
+  "tg_page": {
+    "message": "Telegramスタンプパックのインポート"
+  },
+  "tg_intro": {
+    "message": "スタンプパックを端末に保存し、Google Chatで検索・送信できます。"
+  },
+  "pack_label": {
+    "message": "スタンプパックのURLまたは名前"
+  },
+  "pack_placeholder": {
+    "message": "https://t.me/addstickers/pack_name"
+  },
+  "remember_token": {
+    "message": "トークンを記憶（このChromeプロファイル）"
+  },
+  "save_token": {
+    "message": "トークンを保存"
+  },
+  "clear_token": {
+    "message": "トークンを消去"
+  },
+  "token_from": {
+    "message": "取得先："
+  },
+  "token_help": {
+    "message": "トークンを取得してください。記憶を選択して保存またはインポートすると次回も利用できます。選択を解除すると現在のセッションのみ保持します。記憶したトークンは拡張機能内に追加暗号化なしで保存されます。共有PCでは記憶せず、重要なチャットにアクセスできるBotは使用しないでください。"
+  },
+  "root_folder": {
+    "message": "スタンプのルートフォルダ"
+  },
+  "no_root": {
+    "message": "stickersフォルダが未選択です"
+  },
+  "choose_folder": {
+    "message": "フォルダを選択"
+  },
+  "category_placeholder": {
+    "message": "自動分類（TGS3などを入力可）"
+  },
+  "category_help": {
+    "message": "空欄の場合は既存のインポート先を検索し、見つからなければ新しいフォルダを作成します。既存の分類や任意の名前も指定できます。"
+  },
+  "rights_confirm": {
+    "message": "ダウンロード、変換およびサービス間での使用に必要な合法的許諾を得ており、内容が関連プラットフォームの規則に準拠することを確認します。"
+  },
+  "import_button": {
+    "message": "スタンプパックをインポート"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "root_help": {
+    "message": "初回は専用スタンプフォルダ（例：stickers）をルートとして選択してください。Google Chatで同じルートを追加すると各サブフォルダが個別タブになります。再インポート時は完了済みファイルをスキップします。"
+  },
+  "view_terms": {
+    "message": "利用規約と免責事項を表示"
+  },
+  "privacy": {
+    "message": "プライバシーポリシー"
+  },
+  "terms_title": {
+    "message": "スタンプヒーロー｜利用規約と免責事項"
+  },
+  "terms_heading": {
+    "message": "利用規約と免責事項"
+  },
+  "terms_version": {
+    "message": "スタンプヒーロー・規約バージョン"
+  },
+  "terms_intro": {
+    "message": "有効化する前に規約全文を読み、機能と利用責任を確認してください。"
+  },
+  "terms_full": {
+    "message": "利用規約全文"
+  },
+  "terms_end": {
+    "message": "規約全文の末尾"
+  },
+  "terms_scroll": {
+    "message": "規約の末尾までスクロールしてください。"
+  },
+  "terms_agree": {
+    "message": "上記規約を読み、理解し、遵守することに同意します。"
+  },
+  "terms_accept": {
+    "message": "同意して有効化"
+  },
+  "terms_decline": {
+    "message": "同意しない"
+  },
+  "terms_h1": {
+    "message": "1. ツールの性質と適用範囲"
+  },
+  "terms_p1": {
+    "message": "本ツールは、フォルダ管理、画像変換、Google Chatの標準メッセージ画面を通じた画像挿入を提供する非公式・独立のローカル画像およびスタンプ管理ツールです。Google、Telegram、雇用主を代表せず、それらの推奨、審査または承認を受けたと主張するものではありません。"
+  },
+  "terms_h2": {
+    "message": "2. 法令・組織規則・他者の権利"
+  },
+  "terms_p2": {
+    "message": "利用者はインストールと使用が適用法令、会社の情報セキュリティおよび職場規則、Google Workspace管理設定、関連サービス規約に適合することを確認してください。管理者設定、組織の禁止事項またはアクセス権限の回避に使用してはなりません。"
+  },
+  "terms_p3": {
+    "message": "職場でのいじめ、ハラスメント、脅迫、差別、侮辱、虚偽情報の拡散、名誉・プライバシー・肖像権・著作権の侵害、個人情報の違法利用は禁止します。違法、露骨な性的表現、その他プラットフォーム規則に反する素材のダウンロード、配布、送信は禁止します。他者を識別できる画像、写真、関連個人情報を無断で収集、作成、使用または送信してはなりません。"
+  },
+  "terms_h3": {
+    "message": "3. スタンプの出所と使用許諾"
+  },
+  "terms_p4": {
+    "message": "選択、ダウンロード、インポート、変換、送信する画像に適切な使用権または法的根拠があることを確認してください。公開、無料、購入済みのスタンプにも利用許諾の制限がある場合があります。適切な許諾を得て、提供元の規約に従ってください。ダウンロード機能自体は第三者素材の使用権を付与しません。"
+  },
+  "terms_h4": {
+    "message": "4. 送信内容と利用者責任"
+  },
+  "terms_p5": {
+    "message": "スタンプの選択と送信は利用者が操作します。送信前に内容、受信者、会話の状況、画像の権利を確認してください。誤用や侵害の疑いを発見した場合は使用を中止し、適用規則に従って対処してください。利用者は自身の行為に法的責任を負います。"
+  },
+  "terms_h5": {
+    "message": "5. データと権限"
+  },
+  "terms_p6": {
+    "message": "設定、同意した規約のバージョンと時刻、最近使用した項目、ピン留め情報、承認済みフォルダハンドルをChrome内に保存します。許諾された範囲で選択フォルダのスタンプの読み取り、追加、書き込み、削除が可能です。Google Chatパネルのフォルダハンドルはchat.google.comのオリジンのIndexedDB、Telegramインポートは拡張機能のオリジンのIndexedDBに保存されます。専用フォルダだけを選択し、他の個人・会社文書を含むフォルダは許可しないでください。"
+  },
+  "terms_p7": {
+    "message": "Telegramインポートは入力されたBot Tokenを使用し、Telegram公式APIにパックを要求します。既定では現在のChromeセッションのみ保持されます。記憶を選択して保存またはインポートした場合のみ、再起動後も使用できるよう現在のChromeプロファイルの拡張機能内データベースに保存されます。長期保存されるトークンはアプリのパスワードで追加暗号化されません。いつでも記憶の解除や消去ができます。画像変換は端末内で行われ、利用者が送信を選択した画像はGoogle Chatの標準メッセージ画面を通してサービスが処理します。開発者による集中型チャット履歴、統計、同意記録の収集サービスはありません。セミコロン検索は現在の入力欄の検索キーワードのみをローカル画像との照合に使用します。詳細は"
+  },
+  "terms_h6": {
+    "message": "6. 機能の制限と責任範囲"
+  },
+  "terms_p8": {
+    "message": "本ツールは現状のまま提供されます。ブラウザ、第三者サービス、管理方針の変更により機能しなくなる場合があります。適用性を確認し、重要な画像をバックアップしてください。"
+  },
+  "terms_p9": {
+    "message": "提供者と利用者は各自の行為について適用法に基づく責任を負います。法令で許される範囲において、提供者の行為に関係なく利用者が生じさせた損害について提供者は責任を負いません。本免責事項は法的に免除できない責任を排除せず、利用者や第三者の法的権利に影響しません。"
+  },
+  "terms_h7": {
+    "message": "7. 同意と利用停止"
+  },
+  "terms_p10": {
+    "message": "チェックして同意すると、このバージョンへの同意記録が現在のChromeプロファイルに保存されます。同意しない場合はスタンプ機能が無効のままです。重大な変更時は再読と再同意が必要です。いつでも拡張機能を無効化または削除できます。"
+  },
+  "privacy_title": {
+    "message": "スタンプヒーロー｜プライバシーポリシー"
+  },
+  "privacy_subtitle": {
+    "message": "スタンプヒーロー・Google Chatスタンプアシスタント"
+  },
+  "privacy_version": {
+    "message": "ポリシーバージョン1.3・拡張機能 v1.0.4"
+  },
+  "privacy_h1": {
+    "message": "処理するデータ"
+  },
+  "privacy_p1": {
+    "message": "本ツールはローカル画像管理、検索、変換、Google Chatへのスタンプ挿入を提供します。専用フォルダを選択し許可した場合のみ、選択フォルダと直下のサブフォルダの画像ファイルと名前を読み取ります。フォルダ、分類、テーマ、ボタンの図柄、ピン留め、最近使用した項目、サイズ、規約同意情報を記憶します。選択画像は現在のフォルダにコピーでき、確認後に削除できます。 デイリークエストの進捗、ステッカーの使用・追加回数、今日のステッカーのローカル識別情報、経験値、実績は現在の Chrome プロファイル内にのみ保存され、開発者には送信されません。"
+  },
+  "privacy_p2": {
+    "message": "Google Chatでセミコロンとキーワードを入力すると、現在の入力欄の検索文字列をローカルスタンプ照合のみに使用します。画像変換とサイズ変更も端末内で実行します。選択画像はGoogle Chatの標準メッセージ画面から入力欄に挿入され、送信するかは利用者が決定します。"
+  },
+  "privacy_h2": {
+    "message": "Telegramインポートとトークン"
+  },
+  "privacy_p3a": {
+    "message": "Telegramスタンプパックのインポートを明示的に操作すると、ツールは"
+  },
+  "privacy_p3b": {
+    "message": "にBot Token、パック名、必要なファイル識別情報を送信し、使用許諾を確認したスタンプを取得します。自分専用のBotのみ使用し、トークンを保護してください。既定ではChromeセッションのみ保存されます。記憶を選択して保存またはインポートすると、拡張機能オリジンのローカルIndexedDBに保存され、アプリのパスワードによる追加暗号化はありません。記憶の解除またはトークンの消去で保存情報を削除できます。"
+  },
+  "privacy_h3": {
+    "message": "保存と保持期間"
+  },
+  "privacy_p4": {
+    "message": "設定は現在のChromeプロファイルに保存されます。Google Chatのフォルダハンドルはchat.google.comのオリジンのIndexedDB、Telegramインポート用は拡張機能オリジンのIndexedDBに保存されます。専用フォルダのみ選んでください。ダウンロードまたは追加された画像は利用者が削除するまで選択したローカルフォルダに残ります。トークン消去、フォルダタブ削除、拡張機能削除、関連サイトデータ消去で保存情報を管理できます。アンインストールしてもローカル画像は削除されません。"
+  },
+  "privacy_h4": {
+    "message": "データ転送、第三者、安全性"
+  },
+  "privacy_p5": {
+    "message": "このバージョンには開発者が運営するデータ収集サーバー、分析、広告プログラムはありません。Google Chatはメッセージ画面から追加し送信を選択した画像を処理します。Telegramは利用者が開始したダウンロード要求をHTTPSで処理します。第三者のデータ処理には各自のポリシーが適用されます。利用者データを販売せず、パーソナライズ広告にも使用しません。"
+  },
+  "google_privacy": {
+    "message": "Google プライバシーポリシー"
+  },
+  "tg_privacy": {
+    "message": "Telegram プライバシーポリシー"
+  },
+  "privacy_p6a": {
+    "message": "本拡張機能の利用者データ処理は"
+  },
+  "privacy_p6b": {
+    "message": "およびLimited Use要件に従い、データは開示済みのスタンプ管理、インポート、チャット挿入およびヒーロークエスト機能の提供にのみ使用します。"
+  },
+  "privacy_h5": {
+    "message": "連絡先と更新"
+  },
+  "privacy_p7": {
+    "message": "データ処理や権限に関する質問は、Chromeウェブストアの拡張機能ページにある公開者のサポート連絡先をご利用ください。データ処理に重大な変更がある場合は開示し、新しい規約への同意を求めます。"
+  },
+  "full_stop": {
+    "message": "。"
+  },
+  "hero_title": {
+    "message": "ヒーロークエスト"
+  },
+  "hero_back": {
+    "message": "ステッカー"
+  },
+  "hero_daily": {
+    "message": "デイリークエスト"
+  },
+  "hero_badges": {
+    "message": "実績図鑑"
+  },
+  "hero_loading": {
+    "message": "クエストを読み込み中…"
+  },
+  "hero_progress": {
+    "message": "今日の進捗 $value$/2",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_reset": {
+    "message": "毎日 0:00 更新"
+  },
+  "hero_warmup": {
+    "message": "今日のウォームアップ"
+  },
+  "hero_warmup_detail": {
+    "message": "ステッカーを3回使う"
+  },
+  "hero_fate": {
+    "message": "今日の運命ステッカー"
+  },
+  "hero_fate_missing": {
+    "message": "ステッカーを読み込めません"
+  },
+  "hero_use": {
+    "message": "使う"
+  },
+  "hero_collect": {
+    "message": "小さなコレクター"
+  },
+  "hero_collect_detail": {
+    "message": "新しいステッカーを1枚追加"
+  },
+  "hero_reward": {
+    "message": "どちらか達成で +20 XP"
+  },
+  "hero_earned": {
+    "message": "今日 $value$ XP 獲得",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_bonus_reward": {
+    "message": "両方達成でさらに +10 XP"
+  },
+  "hero_all_done": {
+    "message": "今日のクエスト達成！"
+  },
+  "hero_badge_first": {
+    "message": "冒険の始まり"
+  },
+  "hero_badge_week": {
+    "message": "7日間のヒーロー"
+  },
+  "hero_badge_chat": {
+    "message": "100回の使用"
+  },
+  "hero_badge_collector": {
+    "message": "コレクター"
+  },
+  "hero_badge_fate": {
+    "message": "運命の星"
+  },
+  "hero_badge_master": {
+    "message": "ステッカー名人"
+  },
+  "hero_unlocked": {
+    "message": "解除済み"
+  },
+  "hero_switch": {
+    "message": "収集に変更"
+  }
+}
