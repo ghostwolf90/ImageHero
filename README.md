@@ -1,10 +1,11 @@
 <div align="center">
   <img src="gchat-stickers/icons/icon-128.png" width="112" alt="貼圖英雄圖示">
   <h1>貼圖英雄 · ImageHero</h1>
+  <p><strong>繁體中文</strong> · <a href="README.en.md">English</a> · <a href="README.ja.md">日本語</a></p>
   <p>讓 Google Chat 的每一句話，多一點表情。<br>把喜歡的貼圖整理好，想用的時候隨手就找得到。</p>
   <p><strong>Chrome 123+ · Manifest V3 · 繁體中文 / English / 日本語</strong></p>
   <p><a href="https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb?utm_source=item-share-cb"><strong>✨ 前往 Chrome 線上應用程式商店下載 · Get Sticker Hero</strong></a></p>
-  <img src="上架準備/通用螢幕截圖-01-1280x800.jpg" width="720" alt="貼圖英雄功能介紹">
+  <img src="docs/images/sticker-hero.jpg" width="720" alt="貼圖英雄功能介紹">
 </div>
 
 ## 關於貼圖英雄
@@ -25,7 +26,7 @@
 | 🎨 個人化設定 | 自訂浮動按鈕、圖案、大小，以及淺色與深色主題。 |
 | 🏆 英雄任務 | 完成每日任務、累積經驗值、提升等級並解鎖成就徽章。 |
 
-![貼圖面板操作示意](上架準備/貼圖面板-操作示意-1280x800.png)
+![貼圖面板操作示意](docs/images/sticker-panel.png)
 
 <sub>貼圖面板操作示意，使用自建圖庫與測試聊天室。</sub>
 
@@ -66,7 +67,7 @@
 - 此版本沒有開發者營運的資料接收伺服器、分析或廣告程式。插入的圖片由 Google Chat 處理。
 - 目前支援獨立的 Google Chat 網頁，Gmail 內嵌的 Chat 尚未支援。
 
-完整資訊請參閱 [隱私政策](上架準備/隱私政策.html) 與 [使用手冊](gchat-stickers/README.md)。使用貼圖時，請尊重原作者的素材授權及所在組織的使用規範。
+完整資訊請參閱 [隱私政策](gchat-stickers/privacy.html) 與 [使用手冊](gchat-stickers/README.md)。使用貼圖時，請尊重原作者的素材授權及所在組織的使用規範。
 
 ## 給開發者
 
@@ -75,8 +76,7 @@
 | 目錄 | 內容 |
 | --- | --- |
 | [`gchat-stickers/`](gchat-stickers/) | Chrome 擴充功能與多語系介面 |
-| [`上架準備/轉檔原始碼/`](上架準備/轉檔原始碼/) | 圖片轉檔原始碼及重新建置方式 |
-| [`上架準備/`](上架準備/) | 商店素材、隱私政策及發布文件 |
+| [`docs/images/`](docs/images/) | 公開操作示意圖與功能介紹圖 |
 
 可直接載入 `gchat-stickers` 進行開發測試。第三方元件及其授權請見 [Third-party notices](gchat-stickers/vendor/THIRD-PARTY-NOTICES.md)。
 
@@ -87,7 +87,5 @@
 如果這個小工具讓你的日常多了一點樂趣，也歡迎給專案一顆 ⭐。
 
 ---
-
-**English overview** — ImageHero (Sticker Hero) is an independent Chrome extension for managing and inserting your own stickers in Google Chat. It supports local libraries, GIFs, quick search, favorites, authorized Telegram sticker pack imports and daily Hero quests. The interface is available in Traditional Chinese, English and Japanese. Get started by installing Sticker Hero from the [Chrome Web Store](https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb?utm_source=item-share-cb).
 
 貼圖英雄為獨立開發的非官方工具，與 Google 或 Telegram 無隸屬或背書關係。
