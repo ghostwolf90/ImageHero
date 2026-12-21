@@ -3,6 +3,7 @@
   <h1>貼圖英雄 · ImageHero</h1>
   <p>讓 Google Chat 的每一句話，多一點表情。<br>把喜歡的貼圖整理好，想用的時候隨手就找得到。</p>
   <p><strong>Chrome 123+ · Manifest V3 · 繁體中文 / English / 日本語</strong></p>
+  <p><a href="https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb?utm_source=item-share-cb"><strong>✨ 前往 Chrome 線上應用程式商店下載 · Get Sticker Hero</strong></a></p>
   <img src="上架準備/通用螢幕截圖-01-1280x800.jpg" width="720" alt="貼圖英雄功能介紹">
 </div>
 
@@ -31,6 +32,10 @@
 ## 快速開始
 
 ### 安裝擴充功能
+
+歡迎到 [Chrome 線上應用程式商店](https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb?utm_source=item-share-cb) 安裝貼圖英雄，點選「加到 Chrome」，就可以開始享受更有趣的聊天體驗！
+
+### 從原始碼安裝（開發與測試）
 
 1. 確認使用 Chrome 123 或以上版本。
 2. 下載 [ImageHero 專案](https://github.com/ghostwolf90/ImageHero)（點選 Code → Download ZIP），並解壓縮。
@@ -83,6 +88,6 @@
 
 ---
 
-**English overview** — ImageHero (Sticker Hero) is an independent Chrome extension for managing and inserting your own stickers in Google Chat. It supports local libraries, GIFs, quick search, favorites, authorized Telegram sticker pack imports and daily Hero quests. The interface is available in Traditional Chinese, English and Japanese. To get started, load the `gchat-stickers` directory as an unpacked extension in Chrome 123 or later.
+**English overview** — ImageHero (Sticker Hero) is an independent Chrome extension for managing and inserting your own stickers in Google Chat. It supports local libraries, GIFs, quick search, favorites, authorized Telegram sticker pack imports and daily Hero quests. The interface is available in Traditional Chinese, English and Japanese. Get started by installing Sticker Hero from the [Chrome Web Store](https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb?utm_source=item-share-cb).
 
 貼圖英雄為獨立開發的非官方工具，與 Google 或 Telegram 無隸屬或背書關係。
