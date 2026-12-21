@@ -1,0 +1,935 @@
+{
+  "ext_name": {
+    "message": "Sticker Hero"
+  },
+  "ext_description": {
+    "message": "Organize, search and use authorized local stickers in Google Chat, with GIF support and Telegram sticker pack import."
+  },
+  "action_title": {
+    "message": "Sticker Hero | Import Telegram stickers"
+  },
+  "fab_title": {
+    "message": "Stickers (drag to move)"
+  },
+  "size_title": {
+    "message": "Sent sticker size (longest edge)"
+  },
+  "size_original": {
+    "message": "Original"
+  },
+  "size_256": {
+    "message": "Large 256"
+  },
+  "size_160": {
+    "message": "Medium 160"
+  },
+  "size_120": {
+    "message": "Small 120"
+  },
+  "size_80": {
+    "message": "XS 80"
+  },
+  "size_40": {
+    "message": "Mini 40"
+  },
+  "import_menu": {
+    "message": "+ Import ▾"
+  },
+  "local_files": {
+    "message": "Local images"
+  },
+  "upload_title": {
+    "message": "Copy images to the current folder"
+  },
+  "telegram_pack": {
+    "message": "Telegram sticker pack"
+  },
+  "add_folder": {
+    "message": "Add folder"
+  },
+  "refresh": {
+    "message": "Refresh folders"
+  },
+  "choose_delete": {
+    "message": "Select stickers to delete"
+  },
+  "remove_stickers": {
+    "message": "Delete stickers"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "pick_icon": {
+    "message": "Choose a sticker as the button icon"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "select_stickers": {
+    "message": "Select stickers to delete"
+  },
+  "select_all": {
+    "message": "Select all"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "add_tg_folder": {
+    "message": "Add TG folder"
+  },
+  "categories": {
+    "message": "Sticker categories"
+  },
+  "recent": {
+    "message": "Recent"
+  },
+  "appearance": {
+    "message": "Theme"
+  },
+  "display_theme": {
+    "message": "Display theme"
+  },
+  "light": {
+    "message": "Light"
+  },
+  "dark": {
+    "message": "Dark"
+  },
+  "button_icon": {
+    "message": "Button icon"
+  },
+  "emoji_input": {
+    "message": "Or paste an emoji"
+  },
+  "apply": {
+    "message": "Apply"
+  },
+  "from_sticker": {
+    "message": "Choose sticker…"
+  },
+  "button_background": {
+    "message": "Button background"
+  },
+  "blue_circle": {
+    "message": "Blue circle"
+  },
+  "transparent": {
+    "message": "Transparent"
+  },
+  "button_size": {
+    "message": "Button size"
+  },
+  "small": {
+    "message": "S"
+  },
+  "medium": {
+    "message": "M"
+  },
+  "large": {
+    "message": "L"
+  },
+  "terms": {
+    "message": "Terms of use"
+  },
+  "reset_button": {
+    "message": "Reset button"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "search_keys": {
+    "message": "←→ Select · Enter insert · Esc cancel"
+  },
+  "folder_unsupported": {
+    "message": "Folder selection is unavailable. Use an up-to-date Chrome or Edge."
+  },
+  "moved_old": {
+    "message": "Moved $COUNT$ old stickers to “$FOLDER$”.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "folder_exists": {
+    "message": "“$FOLDER$” is already in the panel.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_folder_confirm": {
+    "message": "Remove “$FOLDER$” from the panel?\nThe files in the folder will remain.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "disabled": {
+    "message": "Sticker Hero is disabled."
+  },
+  "unpinned": {
+    "message": "Unpinned."
+  },
+  "pinned": {
+    "message": "Pinned to the top of this category."
+  },
+  "resize_warning": {
+    "message": "Could not resize; using original image."
+  },
+  "composer_missing": {
+    "message": "Click the chat input box before choosing a sticker."
+  },
+  "file_missing": {
+    "message": "Cannot read this image. It may have been deleted."
+  },
+  "inserted": {
+    "message": "Inserted into the chat. Press Enter to send."
+  },
+  "insert_attempt": {
+    "message": "Insertion attempted. If it does not appear, contact support."
+  },
+  "send_size": {
+    "message": "Future stickers: longest edge $PIXELS$ px.",
+    "placeholders": {
+      "pixels": {
+        "content": "$1"
+      }
+    }
+  },
+  "send_original": {
+    "message": "Future stickers use original size."
+  },
+  "icon_too_large": {
+    "message": "This image is too large. Try another one."
+  },
+  "icon_set": {
+    "message": "Button icon updated."
+  },
+  "settings_failed": {
+    "message": "Settings failed: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "selected_count": {
+    "message": "$COUNT$ selected",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "delete_count": {
+    "message": "Delete $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "deleted_result": {
+    "message": "Deleted $COUNT$$FAILURE_SUMMARY$. Hover over the panel and press Ctrl+Z to undo.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "failure_summary": {
+        "content": "$2"
+      }
+    }
+  },
+  "deleted_failed": {
+    "message": "; $COUNT$ failed",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "restored": {
+    "message": "Restored $COUNT$ stickers.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_remove_hint": {
+    "message": "$FOLDER$ (right-click to remove from panel)",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "folder_grant_hint": {
+    "message": "$FOLDER$ (click to authorize)",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "permission_denied": {
+    "message": "Permission was not granted."
+  },
+  "refresh_failed": {
+    "message": "Could not refresh stickers. Try again later."
+  },
+  "tg_folder": {
+    "message": "TG sticker folder: $FOLDER$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "empty_library": {
+    "message": "Use + Import to add a sticker folder.\nManage images directly in that folder.\nYou can add multiple folders, one tab for each."
+  },
+  "needs_permission": {
+    "message": "Permission is needed to read “$FOLDER$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "authorize": {
+    "message": "Authorize"
+  },
+  "folder_unreadable": {
+    "message": "Cannot read “$FOLDER$”; it may have been moved or deleted.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "remove_tab": {
+    "message": "Remove this tab"
+  },
+  "empty_folder": {
+    "message": "“$FOLDER$” is empty.\nAdd images to the folder or choose Local images under + Import.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "add_folder_first": {
+    "message": "Choose + Import → Add folder first."
+  },
+  "image_name": {
+    "message": "Image"
+  },
+  "saved_count": {
+    "message": "Saved $COUNT$ images to “$FOLDER$”.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      }
+    }
+  },
+  "search_query": {
+    "message": "Stickers: $QUERY$",
+    "placeholders": {
+      "query": {
+        "content": "$1"
+      }
+    }
+  },
+  "choose_tg_root": {
+    "message": "Choose the sticker root folder “$FOLDER$”.",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      }
+    }
+  },
+  "opening_tg": {
+    "message": "Opening Telegram sticker import…"
+  },
+  "open_failed_reload": {
+    "message": "Could not open the importer. Reload the extension."
+  },
+  "open_failed_refresh": {
+    "message": "Could not open the importer. Refresh Google Chat."
+  },
+  "terms_open_failed": {
+    "message": "Could not open the terms."
+  },
+  "refresh_page": {
+    "message": "Refresh this page."
+  },
+  "emoji_required": {
+    "message": "Paste an emoji into the field first."
+  },
+  "no_stickers_delete": {
+    "message": "No stickers to delete in this tab."
+  },
+  "delete_confirm": {
+    "message": "Delete these $COUNT$ stickers from “$FOLDER$”?",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "count": {
+        "content": "$2"
+      }
+    }
+  },
+  "startup_failed": {
+    "message": "Sticker Hero failed to start."
+  },
+  "reload_notice": {
+    "message": "Sticker Hero updated. Click to refresh."
+  },
+  "operation_failed": {
+    "message": "Sticker Hero operation failed."
+  },
+  "folder_setting_cancel": {
+    "message": "Folder settings were cancelled."
+  },
+  "consent_required": {
+    "message": "Sticker Hero is not enabled. Read and accept the terms first."
+  },
+  "read_terms": {
+    "message": "Read terms"
+  },
+  "open_terms_toolbar": {
+    "message": "Could not open the terms. Use the Chrome extension icon."
+  },
+  "open_terms_refresh": {
+    "message": "Could not open the terms. Refresh the page."
+  },
+  "terms_read_end": {
+    "message": "You reached the end. Check the box to enable."
+  },
+  "continue_tg": {
+    "message": "Continue to Telegram import"
+  },
+  "close_terms": {
+    "message": "Close terms"
+  },
+  "accepted": {
+    "message": "Terms accepted. Sticker Hero is enabled."
+  },
+  "consent_save_failed": {
+    "message": "Could not save consent. Please try again."
+  },
+  "consent_declined": {
+    "message": "Terms have not been accepted. The sticker tool remains disabled. You may close this page."
+  },
+  "consent_already": {
+    "message": "This Chrome profile has accepted the current terms."
+  },
+  "open_tg_failed": {
+    "message": "Could not open the Telegram importer."
+  },
+  "pack_link_invalid": {
+    "message": "Enter a Telegram sticker pack link (t.me/addstickers/name)."
+  },
+  "pack_name_invalid": {
+    "message": "Invalid sticker pack name."
+  },
+  "folder_settings_read": {
+    "message": "Could not read folder settings."
+  },
+  "tg_settings_save": {
+    "message": "Could not save Telegram settings."
+  },
+  "tg_settings_cancel": {
+    "message": "Telegram settings were cancelled."
+  },
+  "token_invalid": {
+    "message": "Enter a valid Telegram Bot Token."
+  },
+  "token_remembered": {
+    "message": "Token saved and will be filled in next time."
+  },
+  "token_session": {
+    "message": "Token saved for this session."
+  },
+  "token_cleared": {
+    "message": "Token cleared."
+  },
+  "token_forgotten": {
+    "message": "Persistent token storage disabled. It remains available for this session."
+  },
+  "redacted": {
+    "message": "[redacted]"
+  },
+  "category_invalid": {
+    "message": "Enter a valid category folder name."
+  },
+  "folder_rw_required": {
+    "message": "Read and write permission is required for the sticker folder."
+  },
+  "tg_connection_failed": {
+    "message": "Could not connect to the Telegram API."
+  },
+  "token_unauthorized": {
+    "message": "Invalid Bot Token. Check the token from BotFather."
+  },
+  "pack_not_found": {
+    "message": "Sticker pack not found. Check the link."
+  },
+  "tg_http_error": {
+    "message": "Telegram API error (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "tg_response_error": {
+    "message": "Telegram API returned an error."
+  },
+  "tg_file_path_invalid": {
+    "message": "Invalid Telegram file path."
+  },
+  "file_too_large": {
+    "message": "Sticker file is too large."
+  },
+  "download_failed": {
+    "message": "Could not download the sticker."
+  },
+  "download_http": {
+    "message": "Download failed (HTTP $STATUS$)",
+    "placeholders": {
+      "status": {
+        "content": "$1"
+      }
+    }
+  },
+  "data_too_large": {
+    "message": "Sticker data is too large."
+  },
+  "unsupported_dimensions": {
+    "message": "Unsupported sticker dimensions ($WIDTH$ × $HEIGHT$).",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "video_decode": {
+    "message": "Video decoding failed."
+  },
+  "video_duration": {
+    "message": "Invalid video duration."
+  },
+  "tgs_duration": {
+    "message": "Unsupported TGS animation duration."
+  },
+  "tgs_resources": {
+    "message": "The TGS contains unsupported external resources."
+  },
+  "tgs_timeout": {
+    "message": "TGS decoding timed out."
+  },
+  "tgs_decode_failed": {
+    "message": "TGS decoding failed."
+  },
+  "tgs_canvas": {
+    "message": "Could not create the TGS canvas."
+  },
+  "rights_required": {
+    "message": "Confirm your rights to use this sticker pack first."
+  },
+  "import_preparing": {
+    "message": "Preparing import…"
+  },
+  "pack_empty": {
+    "message": "This pack has no stickers."
+  },
+  "import_progress": {
+    "message": "Importing “$FOLDER$” — $CURRENT$ / $TOTAL$",
+    "placeholders": {
+      "folder": {
+        "content": "$1"
+      },
+      "current": {
+        "content": "$2"
+      },
+      "total": {
+        "content": "$3"
+      }
+    }
+  },
+  "invalid_sticker_id": {
+    "message": "Invalid sticker identifier."
+  },
+  "import_item_error": {
+    "message": "Sticker $INDEX$: $ERROR$",
+    "placeholders": {
+      "index": {
+        "content": "$1"
+      },
+      "error": {
+        "content": "$2"
+      }
+    }
+  },
+  "import_complete": {
+    "message": "Import complete ($DIRECTORY$/$FOLDER$): $ADDED$ added, $SKIPPED$ skipped, $FAILED$ failed. Refresh in Google Chat. Add the root folder on first use.",
+    "placeholders": {
+      "directory": {
+        "content": "$1"
+      },
+      "folder": {
+        "content": "$2"
+      },
+      "added": {
+        "content": "$3"
+      },
+      "skipped": {
+        "content": "$4"
+      },
+      "failed": {
+        "content": "$5"
+      }
+    }
+  },
+  "import_stopped": {
+    "message": "Stopped: $ADDED$ added, $SKIPPED$ skipped, $FAILED$ failed.",
+    "placeholders": {
+      "added": {
+        "content": "$1"
+      },
+      "skipped": {
+        "content": "$2"
+      },
+      "failed": {
+        "content": "$3"
+      }
+    }
+  },
+  "import_failed": {
+    "message": "Import failed: $ERROR$",
+    "placeholders": {
+      "error": {
+        "content": "$1"
+      }
+    }
+  },
+  "token_already": {
+    "message": "Token remembered."
+  },
+  "token_loaded": {
+    "message": "Token restored for this session."
+  },
+  "token_read_failed": {
+    "message": "Could not read the saved token. Enter it again."
+  },
+  "token_save_hint": {
+    "message": "Click Save token or import a pack to remember it."
+  },
+  "locale_language": {
+    "message": "en"
+  },
+  "tg_page": {
+    "message": "Import Telegram sticker packs"
+  },
+  "tg_intro": {
+    "message": "Download an entire pack locally to search and send in Google Chat."
+  },
+  "pack_label": {
+    "message": "Sticker pack URL or name"
+  },
+  "pack_placeholder": {
+    "message": "https://t.me/addstickers/your_pack"
+  },
+  "remember_token": {
+    "message": "Remember token (this Chrome profile)"
+  },
+  "save_token": {
+    "message": "Save token"
+  },
+  "clear_token": {
+    "message": "Clear token"
+  },
+  "token_from": {
+    "message": "Get a token from"
+  },
+  "token_help": {
+    "message": "— check Remember and save or import to reuse it next time; uncheck to keep it only for this session. Remembered tokens are stored locally in the extension without additional encryption. Do not remember tokens on shared computers or use a bot with access to important chats."
+  },
+  "root_folder": {
+    "message": "Sticker root folder"
+  },
+  "no_root": {
+    "message": "No stickers folder selected"
+  },
+  "choose_folder": {
+    "message": "Choose folder"
+  },
+  "category_placeholder": {
+    "message": "Automatic category (or enter TGS3)"
+  },
+  "category_help": {
+    "message": "Leave blank to find an existing imported category or create a new folder. You may also select an existing category or enter a custom name."
+  },
+  "rights_confirm": {
+    "message": "I confirm I have lawful authorization to download, convert and use this pack across services, and that its contents comply with applicable platform rules."
+  },
+  "import_button": {
+    "message": "Import sticker pack"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "root_help": {
+    "message": "First choose a dedicated sticker folder (e.g. stickers) as the root. Add the same root in Google Chat to show each subfolder as a separate tab. Repeated imports skip completed files."
+  },
+  "view_terms": {
+    "message": "View terms and disclaimer"
+  },
+  "privacy": {
+    "message": "Privacy policy"
+  },
+  "terms_title": {
+    "message": "Sticker Hero | Terms and disclaimer"
+  },
+  "terms_heading": {
+    "message": "Terms and disclaimer"
+  },
+  "terms_version": {
+    "message": "Sticker Hero · Terms version"
+  },
+  "terms_intro": {
+    "message": "Read the full terms before enabling to understand the tool and your responsibilities."
+  },
+  "terms_full": {
+    "message": "Full terms"
+  },
+  "terms_end": {
+    "message": "End of terms"
+  },
+  "terms_scroll": {
+    "message": "Scroll to the end of the terms."
+  },
+  "terms_agree": {
+    "message": "I have read, understood and agree to comply with the terms."
+  },
+  "terms_accept": {
+    "message": "Agree and enable"
+  },
+  "terms_decline": {
+    "message": "Decline"
+  },
+  "terms_h1": {
+    "message": "1. Nature and scope"
+  },
+  "terms_p1": {
+    "message": "This is an unofficial, independent local image and sticker management tool for managing folders, converting images and inserting images through the native Google Chat message interface. It does not represent Google, Telegram or any employer, nor claim endorsement, review or approval by them."
+  },
+  "terms_h2": {
+    "message": "2. Laws, organizational rules and others' rights"
+  },
+  "terms_p2": {
+    "message": "Users must ensure installation and use comply with applicable laws, corporate information security and workplace rules, Google Workspace administration settings and relevant service terms. The tool must not be used to bypass administrator settings, organizational prohibitions or access permissions."
+  },
+  "terms_p3": {
+    "message": "Use for workplace bullying, harassment, intimidation, discrimination, humiliation, spreading false information, infringing reputation, privacy, likeness or copyright, or unlawfully using personal data is prohibited. Downloading, distributing or sending illegal, sexually explicit or other material violating applicable platform rules is prohibited. Do not collect, create, use or send identifiable images, photographs or related personal data of others without authorization."
+  },
+  "terms_h3": {
+    "message": "3. Sticker sources and authorization"
+  },
+  "terms_p4": {
+    "message": "Users must verify that images they select, download, import, convert and send are covered by appropriate usage rights or legal grounds. Publicly available, free or purchased stickers may still be subject to licensing restrictions. Users must obtain appropriate authorization and comply with source service terms. The download feature grants no rights to third-party material."
+  },
+  "terms_h4": {
+    "message": "4. Sent content and user responsibility"
+  },
+  "terms_p5": {
+    "message": "Users control sticker selection and sending. Before sending, verify the content, recipient, conversation context and image rights. If misuse or suspected infringement is discovered, discontinue the use and follow applicable rules. Users bear legal responsibility for their own actions."
+  },
+  "terms_h5": {
+    "message": "5. Data and permissions"
+  },
+  "terms_p6": {
+    "message": "The tool stores settings, accepted terms version and time, recent and pinned items, and approved folder handles locally in Chrome. Within granted permissions, it can read, add, write or delete stickers in selected folders. Google Chat panel folder handles are stored in the chat.google.com origin IndexedDB; Telegram import uses the extension origin IndexedDB. Choose only dedicated sticker folders, never folders containing other personal or corporate documents."
+  },
+  "terms_p7": {
+    "message": "Telegram import uses the entered Bot Token to request packs from Telegram's official API. By default it is kept only in the current Chrome session. Only when Remember is selected and the token is saved or an import is performed will it be stored in the extension's local database in the current Chrome profile for use after restart; permanently stored tokens are not additionally encrypted with an application password. Users can stop remembering or clear the token at any time. Images are converted locally; images users choose to send are handled by Google Chat through its native message interface. The tool has no developer-operated centralized chat history, analytics or consent collection service. Semicolon search processes only the current input's search keywords to match local images. See the"
+  },
+  "terms_h6": {
+    "message": "6. Limitations and liability"
+  },
+  "terms_p8": {
+    "message": "The tool is provided as is. Features may stop working due to browser, third-party service or administrative policy changes. Users should verify suitability and back up important images."
+  },
+  "terms_p9": {
+    "message": "The provider and users each bear responsibility for their own conduct in accordance with applicable law. To the extent permitted by law, the provider is not liable for damages caused by users that are unrelated to the provider's conduct. This disclaimer does not exclude liability that cannot legally be waived or affect the legal rights of users or third parties."
+  },
+  "terms_h7": {
+    "message": "7. Consent and discontinuation"
+  },
+  "terms_p10": {
+    "message": "After checking the box and agreeing, consent to this version is stored in the current Chrome profile. If you decline, the sticker feature stays disabled. Material changes require reading and consent again. Users can disable or remove the extension at any time."
+  },
+  "privacy_title": {
+    "message": "Sticker Hero | Privacy policy"
+  },
+  "privacy_subtitle": {
+    "message": "Sticker Hero · Google Chat sticker assistant"
+  },
+  "privacy_version": {
+    "message": "Policy version 1.3 · Extension v1.0.4"
+  },
+  "privacy_h1": {
+    "message": "Data we process"
+  },
+  "privacy_p1": {
+    "message": "The tool provides local image management, search, conversion and Google Chat sticker insertion. It reads image files and names in your selected folder and its first-level subfolders only after you select and authorize a dedicated sticker folder. It remembers your folders, categories, theme, button icon, pins, recent items, sizes and terms consent information. Selected images can be copied into the current sticker folder or deleted from it after confirmation. Daily quest progress, sticker use and import counts, the local identifier of the featured sticker, experience points and achievements are stored only in the current Chrome profile and are not sent to the developer."
+  },
+  "privacy_p2": {
+    "message": "When you type a semicolon and keyword in Google Chat, the tool reads the search string in the current input solely to match local stickers. Image conversion and resizing also run locally. Selected images are inserted into the composer through the native Google Chat message interface, and you decide whether to send them."
+  },
+  "privacy_h2": {
+    "message": "Telegram import and tokens"
+  },
+  "privacy_p3a": {
+    "message": "When you explicitly import a Telegram sticker pack, the tool sends requests to"
+  },
+  "privacy_p3b": {
+    "message": "with your Bot Token, pack name and necessary file identifiers to retrieve stickers you have confirmed are authorized for use. Use only your own dedicated bot and protect its token. By default the token is kept for the Chrome session. If you select Remember and save or import, it is stored in the extension origin's local IndexedDB without additional application-password encryption. Uncheck Remember or click Clear token to remove stored information."
+  },
+  "privacy_h3": {
+    "message": "Storage and retention"
+  },
+  "privacy_p4": {
+    "message": "Settings are stored in the current Chrome profile. Google Chat folder handles are stored in the chat.google.com origin IndexedDB and Telegram import folder handles in the extension origin IndexedDB. Choose only dedicated sticker folders. Downloaded or added images remain in your chosen local folder until you delete them. You can manage retained information by clearing the token, removing folder tabs, uninstalling the extension or clearing relevant site data. Uninstalling does not delete local image files."
+  },
+  "privacy_h4": {
+    "message": "Data transfer, third parties and security"
+  },
+  "privacy_p5": {
+    "message": "This version has no developer-operated data collection server, analytics or advertising software. Google Chat handles images you add and choose to send through its message interface. Telegram handles user-initiated sticker download requests over HTTPS. Third-party data processing is governed by their respective policies. The tool does not sell user data or use it for personalized advertising."
+  },
+  "google_privacy": {
+    "message": "Google Privacy Policy"
+  },
+  "tg_privacy": {
+    "message": "Telegram Privacy Policy"
+  },
+  "privacy_p6a": {
+    "message": "This extension handles user data in accordance with the"
+  },
+  "privacy_p6b": {
+    "message": "and its Limited Use requirements. Data is used only to provide the disclosed sticker management, import, chat insertion and Hero quest features."
+  },
+  "privacy_h5": {
+    "message": "Contact and updates"
+  },
+  "privacy_p7": {
+    "message": "Use the publisher's support contact on the extension's Chrome Web Store page for questions about data handling or permissions. Material changes to data handling will be disclosed and require consent to updated terms."
+  },
+  "full_stop": {
+    "message": "."
+  },
+  "hero_title": {
+    "message": "Hero quests"
+  },
+  "hero_back": {
+    "message": "Stickers"
+  },
+  "hero_daily": {
+    "message": "Daily quests"
+  },
+  "hero_badges": {
+    "message": "Achievements"
+  },
+  "hero_loading": {
+    "message": "Loading quests…"
+  },
+  "hero_progress": {
+    "message": "Today $value$/2",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_reset": {
+    "message": "Resets at midnight"
+  },
+  "hero_warmup": {
+    "message": "Daily warm-up"
+  },
+  "hero_warmup_detail": {
+    "message": "Use stickers 3 times"
+  },
+  "hero_fate": {
+    "message": "Sticker of the day"
+  },
+  "hero_fate_missing": {
+    "message": "Sticker currently unavailable"
+  },
+  "hero_use": {
+    "message": "Use"
+  },
+  "hero_collect": {
+    "message": "Little collector"
+  },
+  "hero_collect_detail": {
+    "message": "Import 1 new sticker"
+  },
+  "hero_reward": {
+    "message": "Complete either quest +20 XP"
+  },
+  "hero_earned": {
+    "message": "Earned $value$ XP today",
+    "placeholders": {
+      "value": {
+        "content": "$1"
+      }
+    }
+  },
+  "hero_bonus_reward": {
+    "message": "Complete both for +10 XP"
+  },
+  "hero_all_done": {
+    "message": "All quests complete!"
+  },
+  "hero_badge_first": {
+    "message": "First quest"
+  },
+  "hero_badge_week": {
+    "message": "Seven-day hero"
+  },
+  "hero_badge_chat": {
+    "message": "100 stickers"
+  },
+  "hero_badge_collector": {
+    "message": "Collector"
+  },
+  "hero_badge_fate": {
+    "message": "Destiny star"
+  },
+  "hero_badge_master": {
+    "message": "Sticker master"
+  },
+  "hero_unlocked": {
+    "message": "Unlocked"
+  },
+  "hero_switch": {
+    "message": "Switch to collecting"
+  }
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Telegram 貼圖包匯入</title>
+  <link rel="stylesheet" href="telegram.css">
+</head>
+<body>
+  <main id="telegram-main" hidden>
+    <h1>Telegram 貼圖包匯入</h1>
+    <p>下載整組貼圖到本機，回到 Google Chat 即可搜尋及傳送。</p>
+    <form id="import-form">
+      <label for="pack">貼圖包網址或名稱</label>
+      <input id="pack" required placeholder="https://t.me/addstickers/你的貼圖包名稱" spellcheck="false">
+      <label for="token">Telegram Bot Token</label>
+      <input id="token" type="password" required autocomplete="off" spellcheck="false" placeholder="123456789:…">
+      <div class="token-options">
+        <label class="remember-token"><input id="remember-token" type="checkbox"> 記住 Token（此 Chrome 設定檔）</label>
+        <button id="save-token" type="button" class="secondary">儲存 Token</button>
+        <button id="clear-token" type="button" class="secondary">清除 Token</button>
+      </div>
+      <p id="token-status" class="hint" role="status" aria-live="polite"></p>
+      <p class="hint">從 <a href="https://t.me/BotFather" target="_blank" rel="noopener noreferrer">@BotFather</a> 取得 Token。勾選並儲存或匯入後，下次會自動帶入；取消勾選僅保留於目前工作階段。記住的 Token 儲存在本機擴充功能內，未另外加密。請勿在共用電腦記住 Token，亦勿使用存取重要聊天的 Bot。</p>
+      <div class="folder">
+        <div><strong>貼圖根目錄</strong><p id="folder-name">尚未選擇 stickers 資料夾</p></div>
+        <button id="choose-folder" type="button" class="secondary">選擇資料夾</button>
+      </div>
+      <label for="category">貼圖分類</label>
+      <input id="category" list="categories" maxlength="80" placeholder="自動分類（也可輸入 TGS3）" autocomplete="off">
+      <datalist id="categories"></datalist>
+      <p class="hint">留空會自動搜尋已匯入的貼圖包分類，找不到時建立新的資料夾。也可以選擇既有分類或輸入自訂名稱。</p>
+      <label class="remember-token"><input id="rights-confirm" type="checkbox" required> 我確認此貼圖包已取得下載、轉換及跨服務使用的合法授權，且內容符合相關平台規範。</label>
+      <div class="actions">
+        <button id="import-button" type="submit">一鍵匯入貼圖包</button>
+        <button id="cancel-button" type="button" class="secondary" hidden>停止</button>
+      </div>
+    </form>
+    <section id="progress-area" hidden>
+      <progress id="progress" max="1" value="0"></progress>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="errors"></ul>
+    </section>
+    <p class="hint">第一次請選擇自己的專用貼圖資料夾（例如 stickers）作為根目錄。Google Chat 加入同一根目錄後，每個子資料夾會自動顯示為獨立分頁。重複匯入會略過已完成的檔案。</p>
+    <a class="hint" href="terms.html" target="_blank" rel="noopener">查看使用條款與免責聲明</a> · <a class="hint" href="privacy.html" target="_blank" rel="noopener">隱私政策</a>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="i18n-page.js"></script>
+  <script src="terms-policy.js"></script>
+  <script src="convert.js"></script>
+  <script src="vendor/lottie-light-canvas.min.js"></script>
+  <script src="telegram.js"></script>
+</body>
+</html>
