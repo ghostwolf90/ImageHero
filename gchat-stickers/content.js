@@ -549,21 +549,22 @@
         border: 1px solid var(--border); box-shadow: 0 8px 28px var(--shadow); display: none; flex-direction: column; overflow: hidden;
       }
       .panel.open { display: flex; }
-      .bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 9px 10px; align-items: center; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+      .bar { display: flex; flex-wrap: nowrap; gap: 4px; padding: 8px 10px; align-items: center; flex-shrink: 0; border-bottom: 1px solid var(--border); }
       .bar .spacer { flex: 1; min-width: 0; }
-      .bar button.b, .bar select.size { flex: 0 0 auto; white-space: nowrap; line-height: 24px; min-height: 32px; padding: 3px 8px; }
-      .bar .icon-button { width: 32px; padding: 0; display: grid; place-items: center; font-size: 16px; }
+      .bar > button.b, .bar .import-control > button.b, .bar select.size { flex: 0 0 auto; white-space: nowrap; line-height: 20px; min-height: 28px; padding: 3px 5px; }
+      .bar select.size { flex-shrink: 1; min-width: 0; padding: 3px 4px; }
+      .bar > button.icon-button { width: 28px; padding: 0; display: grid; place-items: center; font-size: 16px; }
       .bar .icon-button svg { width: 17px; height: 17px; pointer-events: none; }
       .import-control { position: relative; flex: 0 0 auto; }
       .import-menu:not([hidden]) { display: grid; gap: 4px; position: absolute; top: calc(100% + 6px); left: 0; z-index: 2; width: 184px; padding: 5px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); box-shadow: 0 6px 18px var(--shadow); }
-      .bar .import-menu button.b { text-align: left; border-color: transparent; width: 100%; }
+      .bar .import-menu button.b { text-align: left; border-color: transparent; width: 100%; line-height: 24px; min-height: 32px; padding: 3px 8px; }
       .bar [data-act="import"][aria-expanded="true"] { border-color: var(--accent); background: var(--item-hover); color: var(--accent); }
       .bar [data-act="settings"][aria-expanded="true"] { border-color: var(--accent); color: var(--accent); background: var(--item-hover); }
       .tg-notice:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; padding: 8px 10px; border-top: 1px solid var(--border); font-size: 12px; }
       .tg-notice span { min-width: 0; overflow-wrap: anywhere; }
       .tg-notice button { flex-shrink: 0; white-space: nowrap; }
       .panel.selecting .tg-notice, .panel.setting .tg-notice, .panel.picking .tg-notice { display: none; }
-      .bar .sep { width: 1px; height: 24px; background: var(--border); }
+      .bar .sep { flex: 0 0 1px; height: 24px; background: var(--border); }
       button.b {
         border: 1px solid var(--btn-border); background: var(--bg); border-radius: 7px;
         padding: 5px 9px; cursor: pointer; font-size: 12px; color: var(--fg);
@@ -647,7 +648,7 @@
       .hero-badge { text-align: center; background: var(--item-bg); border-radius: 9px; padding: 10px 4px; font-size: 11px; }
       .hero-badge span { display: block; font-size: 25px; margin-bottom: 5px; }
       .hero-badge.locked span { filter: grayscale(1); opacity: .45; }
-      .bar .hero-entry { position: relative; width: auto; min-width: 38px; padding: 0 5px; display: flex; gap: 3px; justify-content: center; }
+      .bar > button.hero-entry { position: relative; width: auto; min-width: 38px; padding: 0 5px; display: flex; gap: 3px; align-items: center; justify-content: center; }
       .hero-entry .hero-entry-count { font-size: 10px; }
       .hero-task-body strong, .hero-task-body .hero-muted { overflow-wrap: anywhere; }
       .hero-entry[data-ready="true"]::after { content: ''; position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: #f9ab00; border: 1px solid var(--bg); pointer-events: none; }
