@@ -237,7 +237,7 @@ test('local upload opens the file picker during the click and routes selected fi
   assert.match(source,/if\s*\(act === 'upload'\)\s*\{\s*fileUp\.click\(\);\s*return;\s*\}/);
   assert.match(source,/addFiles\(fileUp\.files,undefined,true\)/);
   assert.match(source,/privateOnly\|\|!current/);
-  assert.equal(manifest.version,'1.3.2');
+  assert.equal(manifest.version,'1.3.4');
 });
 
 test('built-in local category is visible only with stickers and falls back to other categories when empty',()=>{

@@ -223,3 +223,32 @@ test('preview shares cached image with cloud category and reopens without an ima
   assert.equal(dialog.querySelectorAll('img')[0].src,url);
   assert.equal(imageRequests(),1);
 });
+
+test('pack report exposes only public pack ID and the store support link',async()=>{
+  const {dialog,calls}=await setup();
+  const disclosure=dialog.querySelectorAll('details').find(n=>n.textContent.includes(id));
+  assert.ok(disclosure);
+  assert.equal(disclosure.querySelectorAll('summary')[0].textContent,'檢舉貼圖包');
+  const link=disclosure.querySelectorAll('a')[0];
+  assert.equal(link.href,'https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb');
+  assert.equal(link.rel,'noopener noreferrer');
+  assert.deepEqual(calls,[]);
+  assert.deepEqual(buttons(dialog),['關閉','下載']);
+});
+
+test('material terms changes require a fresh local acceptance, and policies are localized',()=>{
+  const ctx=vm.createContext({});
+  vm.runInContext(read('terms-policy.js'),ctx);
+  assert.equal(ctx.GcsTerms.version,'1.6');
+  assert.equal(ctx.GcsTerms.isAccepted({version:'1.5',acceptedAt:'2026-12-25T00:00:00Z'}),false);
+  assert.equal(ctx.GcsTerms.isAccepted({version:'1.6',acceptedAt:'2026-12-25T00:00:00Z'}),true);
+  const languages=['zh_TW','en','ja'].map(lang=>JSON.parse(read('_locales/'+lang+'/messages.json')));
+  const keys=['terms_share_license','terms_conduct','terms_report','privacy_extra','privacy_rights','pack_report','pack_report_hint','policy_support'];
+  for(const lang of languages){
+    assert.deepEqual(Object.keys(lang).sort(),Object.keys(languages[0]).sort());
+    for(const k of keys)assert.ok(lang[k].message);
+    assert.match(lang.privacy_version.message,/1\.8.*1\.3\.4/);
+  }
+  assert.ok(!read('terms.html').includes('ghostwolf90@gmail.com'));
+  assert.ok(!read('privacy.html').includes('ghostwolf90@gmail.com'));
+});

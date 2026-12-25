@@ -726,7 +726,7 @@
     "message": "Leave blank to find an existing imported category or create a new folder. You may also select an existing category or enter a custom name."
   },
   "rights_confirm": {
-    "message": "I confirm I have lawful authorization to download, convert and use this pack across services, and that its contents comply with applicable platform rules."
+    "message": "I have permission to download, convert and use this sticker pack, and will follow the applicable platform rules."
   },
   "import_button": {
     "message": "Import sticker pack"
@@ -777,7 +777,7 @@
     "message": "1. Nature and scope"
   },
   "terms_p1": {
-    "message": "This is an unofficial, independent local image and sticker management tool for managing folders, converting images and inserting images through the native Google Chat message interface. It does not represent Google, Telegram or any employer, nor claim endorsement, review or approval by them."
+    "message": "This independent, unofficial sticker manager provides local image management, conversion, image insertion through the native Google Chat message interface, and optional online pack publication, collection and unpublishing. It does not represent Google, Telegram or any employer, nor claim their endorsement, review or approval."
   },
   "terms_h2": {
     "message": "2. Laws, organizational rules and others' rights"
@@ -810,7 +810,7 @@
     "message": "Telegram import uses the entered Bot Token to request packs from Telegram's official API. By default it is kept only in the current Chrome session. Only when Remember is selected and the token is saved or an import is performed will it be stored in the extension's local database in the current Chrome profile for use after restart; permanently stored tokens are not additionally encrypted with an application password. Users can stop remembering or clear the token at any time. Images are converted locally; images users choose to send are handled by Google Chat through its native message interface. The tool has no developer-operated centralized chat history, analytics or consent collection service. Semicolon search processes only the current input's search keywords to match local images. See the"
   },
   "terms_h6": {
-    "message": "6. Limitations and liability"
+    "message": "9. Service limitations and liability"
   },
   "terms_p8": {
     "message": "The tool is provided as is. Features may stop working due to browser, third-party service or administrative policy changes. Users should verify suitability and back up important images."
@@ -819,10 +819,10 @@
     "message": "The provider and users each bear responsibility for their own conduct in accordance with applicable law. To the extent permitted by law, the provider is not liable for damages caused by users that are unrelated to the provider's conduct. This disclaimer does not exclude liability that cannot legally be waived or affect the legal rights of users or third parties."
   },
   "terms_h7": {
-    "message": "7. Consent and discontinuation"
+    "message": "10. Consent and discontinuation"
   },
   "terms_p10": {
-    "message": "After checking the box and agreeing, consent to this version is stored in the current Chrome profile. If you decline, the sticker feature stays disabled. Material changes require reading and consent again. Users can disable or remove the extension at any time."
+    "message": "By accepting, you store your consent to this version in the current Chrome profile. If you decline, sticker features remain disabled. Material changes require renewed consent. You may disable or uninstall the extension at any time. This does not unpublish existing online packs; unpublish them in publication management first or contact support for help."
   },
   "privacy_title": {
     "message": "Sticker Hero | Privacy policy"
@@ -831,7 +831,7 @@
     "message": "Sticker Hero · Google Chat sticker assistant"
   },
   "privacy_version": {
-    "message": "Policy version 1.7 · Extension v1.3.2"
+    "message": "Policy version 1.8 · Extension v1.3.4"
   },
   "privacy_h1": {
     "message": "Data we process"
@@ -1039,7 +1039,7 @@
     "message": "Only selected images approved for sharing are synced. Anyone with the link can view and download the pack."
   },
   "pack_rights": {
-    "message": "I have permission to share these images, have checked for private or confidential data, and agree to publish the entire pack via an unlisted link."
+    "message": "I confirm that I have the legal rights to reproduce, upload and make these images available for download, that they contain no prohibited, private or company-confidential material, and agree under the terms to offer the pack to anyone with the link."
   },
   "pack_missing_fields": {
     "message": "Confirm the pack name and sharing rights."
@@ -1087,7 +1087,7 @@
     "message": "Online packs are optional. When you explicitly confirm redistribution rights and enable background sync, selected original images, filenames, hashes, sizes, title, author and license are staged in extension IndexedDB in the current Chrome profile and retained until sync resumes or completes. Workers validates and uploads only missing images to R2; D1 stores indexes and identical files share storage. A random device credential is registered automatically on first sharing; device and unpublish credentials are stored locally without additional encryption. D1 stores only the credential hash. To prevent abuse, request and publication limits use device and network source; D1 stores network-source hashes keyed by the server secret and UTC day (enrollment hashes are cleared after about 2 days, publication history after about 7 days), not plaintext IP addresses. Telegram Bot Tokens and chat history are not sent. Anyone with a share link can download the pack; unpublishing disables that link and cannot remove existing local copies. Cloud collections store pack indexes in the current Chrome profile. Images are downloaded when displayed or sent and retained in a bounded image cache in the profile’s extension-origin IndexedDB (up to 256 MiB or 1,500 images); the least recently used images are evicted when the limit is exceeded. Local libraries not authorized for sharing are not automatically uploaded. No analytics, advertising or data sales."
   },
   "terms_packs": {
-    "message": "Online packs are optional. After users explicitly confirm redistribution permission, selected images sync in the background and can be downloaded by anyone with the link. Do not upload private images, confidential company information, illegal or unauthorized materials. Links can be unpublished but existing copies cannot be removed remotely. A device is registered automatically on first sharing. Request rates, publication quotas, capacity and abuse may restrict publishing. Protect device and unpublish credentials. Local files without sharing approval are not uploaded automatically. Cloud collections depend on network and service availability."
+    "message": "Online packs are optional. Enable sharing only if you have the rights to reproduce, upload and make images available for others to download. Unlisted sharing is not private or confidential: anyone with the link or pack identifier can access the pack and forward the link. Unpublishing stops further access through the service but cannot remotely erase downloaded, cached or chat-sent copies. A device is registered automatically on first sharing; protect your device and unpublish credentials. Ordinary local stickers are not uploaded automatically; cloud collections depend on network and service availability."
   },
   "pack_root_required": {
     "message": "Choose a root folder rather than an existing subcategory."
@@ -1153,7 +1153,7 @@
     "message": "This is a cloud collection. Choose a local folder to add or delete files."
   },
   "pack_tg_share": {
-    "message": "I have redistribution permission; sync after import and allow whole-pack sharing"
+    "message": "I have permission to share the entire pack and agree to upload it automatically after import, so anyone with the link can download it."
   },
   "pack_optional_info": {
     "message": "Other details (optional)"
@@ -1212,5 +1212,47 @@
   },
   "pack_download_failed": {
     "message": "Unable to add this pack right now. Please try again."
+  },
+  "terms_share_h": {
+    "message": "6. Sharing authorization and content rights"
+  },
+  "terms_share_license": {
+    "message": "Content rights remain with their respective owners. Publishers represent that they have the required sharing rights and consents and grant Sticker Hero and its infrastructure processors a nonexclusive, royalty-free license only as necessary to host, deduplicate, deliver downloads, secure the service and handle lawful requests. After unpublishing, this permission continues only as needed for cleanup, legally required retention and dispute handling. Sticker Hero acquires no copyright in the images; publication grants recipients no additional copyright or commercial-use rights. Collectors must check the applicable license."
+  },
+  "terms_conduct_h": {
+    "message": "7. Prohibited content and enforcement"
+  },
+  "terms_conduct": {
+    "message": "Do not publish content that infringes copyright, trademarks, likeness, privacy or other rights; nonconsensual intimate imagery, child sexual exploitation material, pornography, hateful content, violent threats, harassment, fraud, malicious files, sensitive personal information or confidential company material. Do not impersonate rights holders, evade limits or repost blocked or withdrawn violations. The service may restrict, disable access to or remove content or suspend all or part of online services in response to specific suspected violations, rights notices, legal requirements, safety or capacity risks. After three alleged infringement incidents, all or part of online service will be terminated; serious violations may warrant earlier action, with an opportunity to contest as required by law. Enforcement concerns the online service, not remotely deleting original local files."
+  },
+  "terms_report_h": {
+    "message": "8. Reports, rights notices and appeals"
+  },
+  "terms_report": {
+    "message": "Rights holders, users or their representatives may initially contact us via the store support entry below to report suspected infringement, illegality or unsafe content with the pack identifier, alleged issue and supporting information. Do not post personal information, intimate images, credentials or complete legal documents in public comments; first obtain an appropriate private submission method. Formal copyright notices and counter-notices must meet applicable legal requirements for identity, rights, declarations, contact and document format. The service handles notices, blocking, notifications, forwarding, appeals and restoration under applicable law; where restoration is legally barred or not possible, the applicable procedure governs. False notices or counter-notices may incur legal liability. The service does not guarantee the legality of each sticker or exclude liability imposed by law."
+  },
+  "policy_support": {
+    "message": "Chrome Web Store support and reporting"
+  },
+  "privacy_extra_h": {
+    "message": "Online service data use and retention"
+  },
+  "privacy_extra": {
+    "message": "Sticker Hero is operated by the publisher identified on its Chrome Web Store listing. Cloudflare is its online infrastructure processor (Workers, R2 and D1); it processes source IP addresses, connection and security information, which may be processed or stored outside Taiwan and retained according to service settings and applicable law. Device and network-source hashes are identifiers used for rate limiting and abuse prevention, not fully anonymous data. D1 does not store plaintext IP addresses, but infrastructure may process connection logs. Published images and indexes are retained until unpublishing, lawful removal or service termination; unreferenced shared images are removed by scheduled cleanup. Unpublished server drafts are generally cleaned up in batches after 24 hours; credential hashes and records necessary for replay prevention, abuse prevention, security, legal obligations or disputes may be retained longer. Uninstalling the extension or deleting its local data does not automatically unpublish online packs."
+  },
+  "privacy_rights": {
+    "message": "You may contact support below to request access, inspection, copies, supplementation, correction, cessation of collection, processing or use, or deletion of personal data. Appropriate identity and pack authority evidence may be needed to protect others; do not publish unpublish credentials or Bot Tokens. Support, report and appeal contact information and evidence are used only as necessary for responses, rights handling, security and legal obligations and may be provided as legally necessary to relevant rights holders, users, processors or authorities. Do not disclose personal or confidential information in public support comments; first confirm a private submission method. Human access is limited to specific consent, legally required handling or necessary security and abuse investigations, not advertising or unrelated purposes. You may decline sharing and optional information; this may prevent the corresponding online sharing or support functions, but does not affect local sticker management."
+  },
+  "pack_report": {
+    "message": "Report sticker pack"
+  },
+  "pack_report_hint": {
+    "message": "Provide this pack ID and a description to support. Do not post personal information, credentials or intimate images in public comments."
+  },
+  "pack_sync_error_pack_unavailable": {
+    "message": "This pack is currently unavailable for publishing or access. Contact store support."
+  },
+  "consent_reload_notice": {
+    "message": "Terms consent required. Click to refresh and review the terms."
   }
 }
