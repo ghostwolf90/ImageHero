@@ -43,6 +43,8 @@
   const settingsReady = sget(settings).then((d) => { settings = { ...settings, ...d }; });
 
   // ---------- 資料夾 ----------
+  const remoteLibrary = GcsRemote.create(lifecycle);
+  const localLibrary = GcsLocalLibrary.create(lifecycle);
   let folders = []; // { id, handle, granted, error, items: [{ fid, name, handle, url }] }
   let foldersLoaded = null;
 
@@ -72,7 +74,7 @@
     }
     return foldersLoaded;
   }
-  const saveFolders = () => kvSet('folders', folders.filter(f => !f.parentId).map(f => ({
+  const saveFolders = () => kvSet('folders', folders.filter(f => !f.parentId && !f.remote && !f.builtin).map(f => ({
     id: f.id, handle: f.handle, hiddenChildren: f.hiddenChildren || []
   })));
 
@@ -111,6 +113,7 @@
   }
 
   async function checkPerm(f, request) {
+    if(f.remote||f.builtin)return true;
     const o = { mode: 'readwrite' };
     try {
       if ((await f.handle.queryPermission(o)) === 'granted') return (f.granted = true);
@@ -134,29 +137,32 @@
     await loadFolders();
     if (!active()) return;
     for (const f of folders) {
+      if(f.remote||f.builtin)continue;
       try {
         if (await f.handle.isSameEntry(handle)) {
           settings.activeTab = f.id;
           sset({ activeTab: f.id });
           toast(GcsI18n.t('folder_exists', handle.name));
           render(true);
-          return;
+          return f;
         }
       } catch (e) { /* 略過 */ }
     }
     const f = { id: 'f' + Date.now().toString(36), handle, hiddenChildren: [], granted: true, error: false, items: [] };
-    const isFirst = folders.length === 0;
+    const isFirst = !folders.some(f=>!f.remote&&!f.builtin);
     folders.push(f);
     if (!(await saveFolders())) return;
     settings.activeTab = f.id;
     sset({ activeTab: f.id });
     if (isFirst) await migrateLegacyStickers(f);
     render(true);
+    return f;
   }
 
   async function removeFolder(f) {
-    if (!active()) return;
+    if (!active() || f.builtin) return;
     if (!confirm(GcsI18n.t('remove_folder_confirm', f.handle.name))) return;
+    if(f.remote)await GcsSyncClient.call('collection-remove',{id:f.packMeta.id});
     const parent = folders.find(folder => folder.id === f.parentId);
     if (parent && !parent.hiddenChildren.includes(f.handle.name)) {
       parent.hiddenChildren.push(f.handle.name);
@@ -188,6 +194,7 @@
 
   async function writeFile(f, name, blob, overwrite = false) {
     if (!active()) throw new Error(GcsI18n.t('disabled'));
+    if(f.builtin)return (await localLibrary.add(name,blob)).name;
     const finalName = overwrite ? name : await uniqueName(f, name);
     if (!active()) throw new Error(GcsI18n.t('disabled'));
     const fh = await f.handle.getFileHandle(finalName, { create: true });
@@ -210,7 +217,7 @@
   // 授權根目錄後，直接將第一層子資料夾顯示成可獨立管理的分頁。
   // 子分類由根目錄重新掃描，因此匯入新分類也會自動出現。
   async function expandCategories() {
-    const roots = folders.filter(folder => !folder.parentId);
+    const roots = folders.filter(folder => !folder.parentId && !folder.remote && !folder.builtin);
     const expanded = [];
     for (const root of roots) {
       root.hasCategories = false;
@@ -238,9 +245,11 @@
       expanded.push(...children);
     }
     // 在目錄掃描期間新增或移除的根目錄留待下一次更新。
-    const currentRoots = folders.filter(folder => !folder.parentId);
+    const currentRoots = folders.filter(folder => !folder.parentId && !folder.remote && !folder.builtin);
+    const cloud = folders.filter(folder=>folder.remote||folder.builtin);
     folders = expanded.filter(folder => currentRoots.some(root => root === folder || root.id === folder.parentId));
     for (const root of currentRoots) if (!folders.includes(root)) folders.push(root);
+    folders.push(...cloud);
   }
 
   async function buildIndex() {
@@ -249,14 +258,32 @@
     await settingsReady;
     if (!active()) return;
     await expandCategories();
+    // The private default category exists even on a fresh installation and is
+    // independent of cloud service configuration or file-system permissions.
+    try{
+      const builtin=await localLibrary.load();
+      folders=[builtin,...folders.filter(f=>!f.builtin)];
+    }catch(e){
+      lifecycle.failure(e);
+      if(!folders.some(f=>f.builtin))folders.unshift({...localLibrary.folder(),error:true});
+    }
+    if(GcsPackOrigin){
+      try{const packs=await GcsSyncClient.call('collection-list');
+        const local=folders.filter(f=>!f.remote);folders=local.concat(packs.map(remoteLibrary.folder));
+      }catch(e){lifecycle.failure(e);}
+    }
     if (!active()) return;
     const used = new Set();
     for (const f of folders) {
       if (!active()) return;
+      if(f.remote||f.builtin)continue;
       await checkPerm(f, false);
-      if (!f.granted) { f.items = []; f.error = false; continue; }
+      if (!f.granted) { f.items = []; f.packMeta = null; f.packAssociations = []; f.error = false; continue; }
       try {
         const items = [];
+        const metas = GcsPackOrigin ? await GcsPackUI.readAssociations(f.handle) : [];
+        f.packMeta = metas.at(-1)||null;
+        f.packAssociations = metas;
         for await (const [name, handle] of f.handle.entries()) {
           if (handle.kind !== 'file' || name.startsWith('.') || !IMG_EXT.test(name)) continue;
           let file;
@@ -270,7 +297,8 @@
             urlCache.set(ck, url);
           }
           used.add(ck);
-          items.push({ fid: f.id, name, handle, url });
+          const packMeta=metas.slice().reverse().find(m=>Object.hasOwn(m.files,name))||null;
+          items.push({ fid: f.id, name, handle, url, packMeta });
         }
         items.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
         f.items = items;
@@ -434,7 +462,7 @@
     const file = await sticker.handle.getFile();
     const isSvg = mimeOf(sticker.name, file) === 'image/svg+xml';
     if (!sendSize && !isSvg) return file; // SVG 一律轉成 PNG，Google Chat 不一定吃 SVG
-    const key = `${sticker.fid}/${sticker.name}|${file.lastModified}|${file.size}|${sendSize}`;
+    const key = `${sticker.fid}/${sticker.name}|${sticker.builtin?.id||file.lastModified}|${file.size}|${sendSize}`;
     if (resizeCache.has(key)) return resizeCache.get(key);
 
     const base = sticker.name.replace(/\.[^.]+$/, '');
@@ -483,7 +511,12 @@
       return;
     }
     if (!active()) return;
+    const tagged = await packUI.taggedFile(sticker, file);
+    file = tagged.file;
+    if (!active() || !isVisible(target)) return;
     target.focus();
+    // Carry the pack ID in the attachment filename only. Never modify the
+    // draft text or add a visible sharing URL when inserting a sticker.
 
     const dt1 = new DataTransfer();
     dt1.items.add(file);
@@ -494,7 +527,7 @@
     addRecent(sticker).catch(lifecycle.failure);
     if (pasteEv.defaultPrevented) {
       updateHeroProgress('use', { sticker: keyOf(sticker) });
-      toast(GcsI18n.t('inserted'));
+      toast(GcsI18n.t(tagged.pending ? 'pack_sync_wait' : 'inserted'));
       return;
     }
 
@@ -506,7 +539,7 @@
       }));
     }
     updateHeroProgress('use', { sticker: keyOf(sticker) });
-    toast(GcsI18n.t('insert_attempt'));
+    toast(GcsI18n.t(tagged.pending ? 'pack_sync_wait' : 'insert_attempt'));
   }
 
   // ---------- 介面 ----------
@@ -584,6 +617,11 @@
         padding: 3px 4px; font-size: 12px; color: var(--fg); cursor: pointer;
       }
       .tabs { display: flex; align-items: center; gap: 5px; padding: 4px 8px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+      .tabs .tab-action { display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; padding: 0; border-color: transparent; background: transparent; color: var(--muted); }
+      .tabs .tab-action:hover { background: var(--hover); color: var(--fg); }
+      .tabs .tab-action svg { width: 18px; height: 18px; pointer-events: none; }
+      .tabs .tab-action[hidden], .settings [hidden] { display: none !important; }
+      .panel.selecting .tabs .tab-action, .panel.picking .tabs .tab-action { display: none; }
       .tab-list { display: flex; flex: 1; min-width: 0; gap: 3px; overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; padding: 2px; }
       .tab {
         flex: 0 0 auto; width: 30px; height: 30px; border: 1px solid transparent; background: transparent;
@@ -734,9 +772,8 @@
         <div class="import-control">
           <button class="b" type="button" data-act="import" aria-expanded="false" aria-controls="gcs-import-menu">＋匯入 ▾</button>
           <div class="import-menu" id="gcs-import-menu" hidden>
-            <button class="b" type="button" data-act="upload" title="複製圖片到目前分頁的資料夾">本機圖片</button>
+            <button class="b" type="button" data-act="upload" title="選擇圖片並儲存在本機">本機圖片</button>
             <button class="b" type="button" data-act="telegram">Telegram 貼圖包</button>
-            <button class="b" type="button" data-act="addfolder">加入資料夾</button>
           </div>
         </div>
         <button class="b icon-button" data-act="refresh" title="重新讀取資料夾" aria-label="重新讀取資料夾">
@@ -768,6 +805,12 @@
       </div>
       <div class="tabs">
         <div class="tab-list" aria-label="貼圖分類"></div>
+        <button class="b tab-action" type="button" data-act="addfolder" title="加入資料夾" aria-label="加入資料夾">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="b tab-action" type="button" data-act="pack-manage" hidden>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+        </button>
       </div>
       <div class="recent"><div class="label">最近使用</div><div class="row"></div></div>
       <div class="grid"></div>
@@ -800,6 +843,9 @@
         </div>
         <div class="srow"><span class="slabel">按鈕大小</span>
           <span class="seg" data-seg="fabSize"><button data-v="36">小</button><button data-v="44">中</button><button data-v="56">大</button></span>
+        </div>
+        <div class="srow" data-online-settings hidden>
+          <button class="b" type="button" data-act="pack-online"></button>
         </div>
         <div class="srow end">
           <button class="b" data-act="terms">使用條款</button>
@@ -837,6 +883,40 @@
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2500);
+  }
+
+  // ---------- ImageHero unlisted online sticker packs ----------
+  const packUI = GcsPackUI.create({
+    root, host, lifecycle, toast, remoteLibrary,
+    getFolders: async () => { await ensureIndex(); return folders; },
+    onPublished: async () => { render(true); },
+    onCloudSaved: async pack => {
+      // A concurrent storage-change reindex must finish before adding/selecting
+      // the newly persisted cloud category. Do not rescan local files just to open it.
+      await settingsReady;
+      if (indexing) await indexing.catch(lifecycle.failure);
+      if (!active()) return;
+      const id = 'cloud-' + pack.id;
+      if (!folders.some(f => f.id === id)) folders.push(remoteLibrary.folder(pack));
+      settings.activeTab = id;
+      await sset({ activeTab: id });
+      if (!active()) return;
+      setImportMenu(false);
+      setSelecting(false);
+      setPicking(false);
+      setSetting(false);
+      setHero(false);
+      panel.classList.add('open');
+      placePanel();
+      render();
+    }
+  });
+  const packManageButton = $('[data-act="pack-manage"]');
+  packManageButton.title = GcsI18n.t('pack_category_manage');
+  packManageButton.setAttribute('aria-label', packManageButton.title);
+  if (GcsPackOrigin) {
+    $('[data-online-settings]').hidden = false;
+    $('[data-act="pack-online"]').textContent = GcsI18n.t('pack_title');
   }
 
   // ---------- 英雄每日任務 ----------
@@ -921,7 +1001,7 @@
     const symbol = heroElement('div', 'hero-task-icon', icon);
     if (target) {
       const img = heroElement('img');
-      img.src = target.url;
+      remoteLibrary.attach(img,target);
       img.alt = '';
       symbol.replaceChildren(img);
     }
@@ -1243,7 +1323,7 @@
   function showPreview(item, it) {
     clearTimeout(previewTimer);
     previewTimer = setTimeout(() => {
-      previewImg.src = it.url;
+      remoteLibrary.attach(previewImg,it,true);
       previewName.textContent = stripExt(it.name);
       const p = panel.getBoundingClientRect();
       const r = item.getBoundingClientRect();
@@ -1284,7 +1364,7 @@
   }
 
   async function deleteStickers(f, names) {
-    if (!active()) return;
+    if (!active() || f.remote) return;
     const done = [];
     let failed = 0;
     for (const name of names) {
@@ -1309,7 +1389,7 @@
     if (!active()) return;
     if (!lastDeleted) return;
     const f = folders.find((x) => x.id === lastDeleted.fid);
-    if (!f) { lastDeleted = null; return; }
+    if (!f || f.remote) { lastDeleted = null; return; }
     let n = 0;
     for (const d of lastDeleted.items) {
       try { await writeFile(f, d.name, d.blob, true); n++; } catch (e) { /* 略過 */ }
@@ -1352,7 +1432,7 @@
     item.setAttribute('aria-label', stripExt(it.name));
     item.dataset.name = it.name;
     const img = document.createElement('img');
-    img.src = it.url;
+    remoteLibrary.attach(img,it);
     img.draggable = false;
     img.alt = '';
     item.appendChild(img);
@@ -1390,18 +1470,19 @@
 
   function renderTabs() {
     const active = activeFolder();
+    packManageButton.hidden = !GcsPackOrigin || !active;
     tabsEl.innerHTML = '';
     for (const f of visibleFolders()) {
       const b = document.createElement('button');
       b.className = 'tab' + (f === active ? ' active' : '');
-      b.title = f.granted ? GcsI18n.t('folder_remove_hint', f.handle.name) : GcsI18n.t('folder_grant_hint', f.handle.name);
+      b.title = f.builtin ? f.handle.name : f.granted ? GcsI18n.t('folder_remove_hint', f.handle.name) : GcsI18n.t('folder_grant_hint', f.handle.name);
       b.setAttribute('aria-label', f.handle.name);
       b.setAttribute('aria-pressed', String(f === active));
       const first = f.granted && sortedItems(f)[0];
       if (!f.granted) b.textContent = '🔒';
       else if (first) {
         const img = document.createElement('img');
-        img.src = first.url;
+        remoteLibrary.attach(img,first);
         img.alt = '';
         b.appendChild(img);
       } else b.textContent = '📁';
@@ -1417,7 +1498,7 @@
         }
         render();
       });
-      b.addEventListener('contextmenu', (e) => { e.preventDefault(); removeFolder(f).catch(lifecycle.failure); });
+      b.addEventListener('contextmenu', (e) => { e.preventDefault(); if(!f.builtin)removeFolder(f).catch(lifecycle.failure); });
       tabsEl.appendChild(b);
     }
     const selectedTab = tabsEl.querySelector('.tab.active');
@@ -1457,7 +1538,7 @@
 
   function updateTelegramNotice() {
     const notice = $('.tg-notice');
-    const alreadyAdded = folders.some(f => !f.parentId && f.handle.name === telegramFolderName);
+    const alreadyAdded = folders.some(f => !f.parentId && !f.remote && !f.builtin && f.handle.name === telegramFolderName);
     // 只有根目錄尚未加入時才需要引導，已存在的分類直接使用頁籤操作。
     notice.hidden = !telegramFolderName || alreadyAdded;
     notice.querySelector('span').textContent = GcsI18n.t('tg_folder', telegramFolderName);
@@ -1470,19 +1551,23 @@
     renderRecent();
     const f = activeFolder();
     if (!f) {
-      showMsg(GcsI18n.t('empty_library'), 'addfolder', GcsI18n.t('add_folder'));
+      showMsg(GcsI18n.t('local_empty'), 'upload', GcsI18n.t('local_files'));
     } else if (!f.granted) {
       showMsg(GcsI18n.t('needs_permission', f.handle.name), 'grant', GcsI18n.t('authorize'));
+    } else if (f.error && f.builtin) {
+      showMsg(GcsI18n.t('local_storage_failed'), 'refresh', GcsI18n.t('refresh'));
     } else if (f.error) {
       showMsg(GcsI18n.t('folder_unreadable', f.handle.name), 'removefolder', GcsI18n.t('remove_tab'));
     } else if (!f.items.length) {
-      showMsg(GcsI18n.t('empty_folder', f.handle.name));
+      if(f.builtin)showMsg(GcsI18n.t('local_empty'), 'upload', GcsI18n.t('local_files'));
+      else showMsg(GcsI18n.t('empty_folder', f.handle.name));
     } else {
       grid.innerHTML = '';
       for (const s of [...selected]) if (!f.items.some((it) => it.name === s)) selected.delete(s);
       for (const it of sortedItems(f)) grid.appendChild(makeItem(it, { grid: true }));
     }
     updateSelbar();
+    remoteLibrary.prune();
     if (isOpen()) {
       placePanel();
       if (heroDateChecked !== heroLocalDate()) updateHeroProgress();
@@ -1490,36 +1575,56 @@
     }
   }
 
-  // ---------- 新增圖片到目前分頁 ----------
-  async function addFiles(files, defaultName) {
-    if (!active()) return false;
-    const imgs = [...files].filter((f) => f.type.startsWith('image/') || IMG_EXT.test(f.name));
-    if (!imgs.length) return false;
-    await loadFolders();
-    if (!active()) return false;
-    const f = activeFolder();
-    if (!f) { toast(GcsI18n.t('add_folder_first')); return true; }
-    if (!(await checkPerm(f, true))) { toast(GcsI18n.t('permission_denied')); return true; }
-    let n = 0;
-    for (const file of imgs) {
-      let name = file.name;
-      if (!name || !IMG_EXT.test(name)) {
-        const ext = (file.type.split('/')[1] || 'png').replace('jpeg', 'jpg').replace('svg+xml', 'svg');
-        name = `${defaultName || GcsI18n.t('image_name')}_${timestamp()}${n ? '_' + n : ''}.${ext}`;
+  // ---------- 新增本機圖片（預設永遠存入私有收藏） ----------
+  let importQueue=Promise.resolve();
+  function addFiles(files, defaultName, privateOnly=false) {
+    const chosen=[...files];
+    // Keep subsequent selections independent; do not lose the FileList when
+    // the input is reset or when another import is already processing.
+    const work=importQueue.then(()=>importFiles(chosen,defaultName,privateOnly));
+    importQueue=work.catch(()=>{});return work;
+  }
+  async function importFiles(files,defaultName,privateOnly){
+    if (!active()||!files.length) return false;
+    const imgs=files.filter(file=>file.type.startsWith('image/')||IMG_EXT.test(file.name));
+    if(!imgs.length){toast(GcsI18n.t('local_import_failed',files.length));return false;}
+    await loadFolders();await settingsReady;
+    if(!active())return false;
+    const current=activeFolder();
+    // The explicit picker never uses or asks for file-system permission. Drag
+    // and drop retains the existing external-folder workflow when authorized.
+    const useBuiltin=privateOnly||!current||current.remote||current.builtin||!current.granted;
+    const f=useBuiltin?(folders.find(folder=>folder.builtin)||localLibrary.folder()):current;
+    let n=0,failed=files.length-imgs.length,lastError='';
+    for(const file of imgs){
+      if(!active())break;
+      let name=file.name;
+      if(!name||!IMG_EXT.test(name)){
+        const ext=(file.type.split('/')[1]||'png').replace('jpeg','jpg').replace('svg+xml','svg');
+        name=`${defaultName||GcsI18n.t('image_name')}_${timestamp()}${n?'_'+n:''}.${ext}`;
       }
-      try { await writeFile(f, name, file); n++; } catch (e) { /* 略過 */ }
+      try{
+        if(!IMG_EXT.test(name))throw new Error('local_invalid_image');
+        await writeFile(f,name,file);n++;
+      }catch(error){failed++;lastError=String(error?.message||error);}
     }
-    toast(GcsI18n.t('saved_count', n, f.handle.name));
-    if (n) updateHeroProgress('import', { count: n });
-    render(true);
-    return true;
+    if(!active())return false;
+    if(n&&useBuiltin){
+      settings.activeTab=GcsLocalLibrary.ID;
+      await sset({activeTab:settings.activeTab});
+    }
+    const reason=['local_file_too_large','local_library_full','local_invalid_image'].includes(lastError)?GcsI18n.t(lastError):GcsI18n.t('local_storage_failed');
+    if(failed)toast(n?GcsI18n.t('local_import_partial',n,failed):GcsI18n.t('local_import_error',reason));
+    else if(n)toast(GcsI18n.t('saved_count',n,f.handle.name));
+    if(n)updateHeroProgress('import',{count:n});
+    render(true);return !!n;
   }
   function timestamp() {
     const d = new Date(), p = (x) => String(x).padStart(2, '0');
     return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
   }
 
-  fileUp.addEventListener('change', () => { addFiles(fileUp.files).catch(lifecycle.failure); fileUp.value = ''; });
+  fileUp.addEventListener('change', () => { addFiles(fileUp.files,undefined,true).catch(lifecycle.failure); fileUp.value = ''; });
 
   panel.addEventListener('dragover', (e) => { e.preventDefault(); panel.classList.add('drop'); });
   panel.addEventListener('dragleave', () => panel.classList.remove('drop'));
@@ -1593,7 +1698,7 @@
       const item = document.createElement('div');
       item.className = 'item' + (i === ac.index ? ' cur' : '');
       const img = document.createElement('img');
-      img.src = it.url;
+      remoteLibrary.attach(img,it);
       img.alt = '';
       item.appendChild(img);
       item.addEventListener('mousedown', (e) => e.preventDefault());
@@ -1719,6 +1824,8 @@
       addFolder().catch(lifecycle.failure);
     }
     if (act === 'refresh') render(true);
+    if (act === 'pack-online') { closeAc(); await packUI.showOnline(); }
+    if (act === 'pack-manage' && f && GcsPackOrigin) { closeAc(); await packUI.showManage(f); }
     if (act === 'telegram') {
       try {
         toast(GcsI18n.t('opening_tg'));
@@ -1772,12 +1879,11 @@
       else toast(GcsI18n.t('permission_denied'));
     }
     if (act === 'removefolder' && f) removeFolder(f).catch(lifecycle.failure);
-    if (act === 'upload') {
-      if (!f) { addFolder().catch(lifecycle.failure); return; }
-      if (!(await checkPerm(f, true))) { toast(GcsI18n.t('permission_denied')); return; }
-      fileUp.click();
-    }
+    // Must open the file picker synchronously within the user's click; awaiting
+    // permission or opening a directory picker can consume user activation.
+    if (act === 'upload') { fileUp.click(); return; }
     if (act === 'selmode') {
+      if(f?.remote){toast(GcsI18n.t('pack_cloud_readonly'));return;}
       if (!f || !f.items.length) { toast(GcsI18n.t('no_stickers_delete')); return; }
       setSelecting(true);
     }
@@ -1791,7 +1897,7 @@
       });
       updateSelbar();
     }
-    if (act === 'seldelete' && selected.size && f) {
+    if (act === 'seldelete' && selected.size && f && !f.remote) {
       if (confirm(GcsI18n.t('delete_confirm', f.handle.name, selected.size))) await deleteStickers(f, [...selected]);
     }
   }
@@ -1802,11 +1908,20 @@
     telegramCategoryName = data.tgImportCategoryName;
     if (isOpen()) render(true);
   });
+  let localRevisionTimer;
+  lifecycle.onStop(()=>clearTimeout(localRevisionTimer));
   function onStorageChanged(changes, area) {
     if (!active()) return;
     if (area === 'local' && changes.heroProgress?.newValue) {
       acceptHeroState(changes.heroProgress.newValue);
     }
+    if(area==='local'&&changes.gcsCloudCollectionRevision&&isOpen())render(true);
+    if(area==='local'&&changes.gcsLocalLibraryRevision){
+      // Batch many local imports into one re-index for other open chat tabs.
+      lastIndexAt=0;clearTimeout(localRevisionTimer);
+      localRevisionTimer=setTimeout(()=>{if(active()&&isOpen())render(true);},400);
+    }
+    if(area==='local'&&Object.entries(changes).some(([k,v])=>k.startsWith('gcsSyncState_')&&v.newValue?.status==='published'&&v.oldValue?.status!=='published')&&isOpen())render(true);
     if (area !== 'local' || (!changes.tgImportFolderName && !changes.tgImportCategoryName && !changes.tgImportUpdatedAt)) return;
     if (changes.tgImportFolderName) telegramFolderName = changes.tgImportFolderName.newValue || '';
     if (changes.tgImportCategoryName) telegramCategoryName = changes.tgImportCategoryName.newValue || '';

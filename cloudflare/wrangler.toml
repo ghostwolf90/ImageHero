@@ -1,0 +1,63 @@
+name = "imagehero-packs"
+main = "src/index.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "imagehero-packs"
+database_id = "85f52453-2d07-4103-92c8-c22fb3d572b0"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "STICKERS"
+bucket_name = "imagehero-packs"
+
+[vars]
+MAX_STORAGE_BYTES = "1073741824"
+MAX_PACKS = "200"
+MAX_DEVICES = "100"
+MAX_DEVICE_PACKS = "50"
+PUBLIC_ENROLLMENT = "true"
+PUBLIC_UPLOADS_PAUSED = "false"
+MAX_PUBLIC_DEVICES = "90"
+MAX_PUBLIC_ENROLL_IP_DAY = "5"
+MAX_PUBLIC_ENROLL_DAY = "25"
+MAX_PUBLIC_DEVICE_PACKS = "10"
+MAX_PUBLIC_DEVICE_BYTES = "157286400"
+MAX_PUBLIC_PACKS = "150"
+MAX_PUBLIC_STORAGE_BYTES = "805306368"
+MAX_PUBLIC_PACKS_DEVICE_DAY = "3"
+MAX_PUBLIC_PACKS_IP_DAY = "10"
+MAX_PUBLIC_PACKS_DAY = "25"
+MAX_PUBLIC_BYTES_DAY = "268435456"
+
+[triggers]
+crons = ["15 * * * *", "*/15 * * * *"]
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+invocation_logs = false
+
+# Approximate edge throttles, supplemented by atomic admission limits in D1.
+[[ratelimits]]
+name = "READ_LIMIT"
+namespace_id = "90174101"
+[ratelimits.simple]
+limit = 600
+period = 60
+
+[[ratelimits]]
+name = "WRITE_LIMIT"
+namespace_id = "90174102"
+[ratelimits.simple]
+limit = 180
+period = 60
+
+[[ratelimits]]
+name = "ENROLL_LIMIT"
+namespace_id = "90174103"
+[ratelimits.simple]
+limit = 10
+period = 60

@@ -3,7 +3,7 @@
     "message": "スタンプヒーロー"
   },
   "ext_description": {
-    "message": "Google Chat で許諾済みのローカルスタンプを整理・検索・利用。GIF と Telegram スタンプパックの取り込みに対応。"
+    "message": "Google Chat で許諾済みスタンプを管理・検索・保存。GIF、Telegram インポート、任意のオンラインパックに対応。"
   },
   "action_title": {
     "message": "スタンプヒーロー｜Telegram スタンプの取り込み"
@@ -38,8 +38,48 @@
   "local_files": {
     "message": "ローカル画像"
   },
+  "local_library": {
+    "message": "マイスタンプ"
+  },
+  "local_empty": {
+    "message": "好きな画像を選んでコレクションを始めましょう。"
+  },
+  "local_file_too_large": {
+    "message": "画像は1枚20 MB以下にしてください。"
+  },
+  "local_library_full": {
+    "message": "ローカルコレクションの上限に達しました（512 MiB／2,000枚）。"
+  },
+  "local_invalid_image": {
+    "message": "画像を読み取れないか、非対応の形式です。"
+  },
+  "local_storage_failed": {
+    "message": "ローカルコレクションにアクセスできません。後でもう一度お試しください。"
+  },
+  "local_import_failed": {
+    "message": "取り込める画像がありません。"
+  },
+  "local_import_partial": {
+    "message": "$arg1$枚を追加しました。$arg2$枚は取り込めませんでした。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "local_import_error": {
+    "message": "取り込みに失敗しました：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "upload_title": {
-    "message": "現在のフォルダーに画像をコピー"
+    "message": "画像を選んで端末内に保存"
   },
   "telegram_pack": {
     "message": "Telegram スタンプパック"
@@ -293,7 +333,7 @@
     }
   },
   "empty_library": {
-    "message": "「＋取り込み」からスタンプフォルダーを追加してください。\n後からフォルダー内で画像の追加や削除ができます。\n複数のフォルダーをタブとして追加できます。"
+    "message": "カテゴリタブの隣にある「＋」からスタンプフォルダーを追加してください。\nフォルダー内で画像の追加や削除ができます。"
   },
   "needs_permission": {
     "message": "「$FOLDER$」を読み取る権限が必要です。",
@@ -326,7 +366,7 @@
     }
   },
   "add_folder_first": {
-    "message": "先に「＋取り込み」→「フォルダーを追加」を選択してください。"
+    "message": "先にカテゴリタブの隣にある「＋」からフォルダーを追加してください。"
   },
   "image_name": {
     "message": "画像"
@@ -791,13 +831,13 @@
     "message": "スタンプヒーロー・Google Chatスタンプアシスタント"
   },
   "privacy_version": {
-    "message": "ポリシーバージョン1.3・拡張機能 v1.0.4"
+    "message": "ポリシーバージョン1.7・拡張機能 v1.3.1"
   },
   "privacy_h1": {
     "message": "処理するデータ"
   },
   "privacy_p1": {
-    "message": "本ツールはローカル画像管理、検索、変換、Google Chatへのスタンプ挿入を提供します。専用フォルダを選択し許可した場合のみ、選択フォルダと直下のサブフォルダの画像ファイルと名前を読み取ります。フォルダ、分類、テーマ、ボタンの図柄、ピン留め、最近使用した項目、サイズ、規約同意情報を記憶します。選択画像は現在のフォルダにコピーでき、確認後に削除できます。 デイリークエストの進捗、ステッカーの使用・追加回数、今日のステッカーのローカル識別情報、経験値、実績は現在の Chrome プロファイル内にのみ保存され、開発者には送信されません。"
+    "message": "本ツールはローカル画像管理、検索、変換、Google Chatへのスタンプ挿入を提供します。「ローカル画像」で選択した画像とファイル名は現在のChromeプロファイルの拡張機能オリジンのIndexedDBにコピーされ、フォルダーの許可や自動アップロードは不要です。別途専用フォルダーを選択して許可した場合のみ、そのフォルダーと直下のサブフォルダーの画像と名前を読み取ります。フォルダ、分類、テーマ、ボタンの図柄、ピン留め、最近使用した項目、サイズ、規約同意情報を記憶します。内蔵コレクションまたは許可済みフォルダーの画像を管理・削除できます。 デイリークエストの進捗、ステッカーの使用・追加回数、今日のステッカーのローカル識別情報、経験値、実績は現在の Chrome プロファイル内にのみ保存され、開発者には送信されません。"
   },
   "privacy_p2": {
     "message": "Google Chatでセミコロンとキーワードを入力すると、現在の入力欄の検索文字列をローカルスタンプ照合のみに使用します。画像変換とサイズ変更も端末内で実行します。選択画像はGoogle Chatの標準メッセージ画面から入力欄に挿入され、送信するかは利用者が決定します。"
@@ -815,13 +855,13 @@
     "message": "保存と保持期間"
   },
   "privacy_p4": {
-    "message": "設定は現在のChromeプロファイルに保存されます。Google Chatのフォルダハンドルはchat.google.comのオリジンのIndexedDB、Telegramインポート用は拡張機能オリジンのIndexedDBに保存されます。専用フォルダのみ選んでください。ダウンロードまたは追加された画像は利用者が削除するまで選択したローカルフォルダに残ります。トークン消去、フォルダタブ削除、拡張機能削除、関連サイトデータ消去で保存情報を管理できます。アンインストールしてもローカル画像は削除されません。"
+    "message": "設定は現在のChromeプロファイルに保存されます。Google Chatのフォルダハンドルはchat.google.comのオリジンのIndexedDB、Telegramインポート用は拡張機能オリジンのIndexedDBに保存されます。専用フォルダのみ選んでください。ダウンロードまたは追加された画像は利用者が削除するまで選択したローカルフォルダに残ります。トークン消去、フォルダタブ削除、拡張機能削除、関連サイトデータ消去で保存情報を管理できます。アンインストールしてもローカル画像は削除されません。 内蔵の「マイスタンプ」は現在のChromeプロファイルの拡張機能オリジンのIndexedDBに保存され、クラウド画像キャッシュとは別であり、キャッシュの削除で消えることはありません。パネルから削除できます。拡張機能の削除やデータの消去で内蔵コレクションが失われる場合がありますが、端末の元画像は削除されません。"
   },
   "privacy_h4": {
     "message": "データ転送、第三者、安全性"
   },
   "privacy_p5": {
-    "message": "このバージョンには開発者が運営するデータ収集サーバー、分析、広告プログラムはありません。Google Chatはメッセージ画面から追加し送信を選択した画像を処理します。Telegramは利用者が開始したダウンロード要求をHTTPSで処理します。第三者のデータ処理には各自のポリシーが適用されます。利用者データを販売せず、パーソナライズ広告にも使用しません。"
+    "message": "Google Chatはメッセージ画面から追加し送信を選択した画像を処理します。Telegramは利用者が開始したダウンロード要求をHTTPSで処理します。第三者のデータ処理には各自のポリシーが適用されます。利用者データを販売せず、パーソナライズ広告にも使用しません。"
   },
   "google_privacy": {
     "message": "Google プライバシーポリシー"
@@ -833,7 +873,7 @@
     "message": "本拡張機能の利用者データ処理は"
   },
   "privacy_p6b": {
-    "message": "およびLimited Use要件に従い、データは開示済みのスタンプ管理、インポート、チャット挿入およびヒーロークエスト機能の提供にのみ使用します。"
+    "message": "および Limited Use 要件に従い、開示済みのスタンプ管理、インポート、公開、保存、チャット挿入、ヒーロークエストにのみ使用します。"
   },
   "privacy_h5": {
     "message": "連絡先と更新"
@@ -931,5 +971,246 @@
   },
   "hero_switch": {
     "message": "収集に変更"
+  },
+  "pack_menu": {
+    "message": "＋スタンプ ▾"
+  },
+  "pack_title": {
+    "message": "オンラインスタンプパック"
+  },
+  "pack_online": {
+    "message": "オンラインパックを追加"
+  },
+  "pack_category_manage": {
+    "message": "選択中のカテゴリを管理"
+  },
+  "pack_manage_empty": {
+    "message": "管理できる共有パックはありません。"
+  },
+  "pack_manage_published": {
+    "message": "公開済みのスタンプパック"
+  },
+  "pack_publish_manage": {
+    "message": "現在のフォルダを公開・管理"
+  },
+  "pack_not_configured": {
+    "message": "スタンプパックサービスは未設定です。"
+  },
+  "pack_link": {
+    "message": "パックのリンク"
+  },
+  "pack_invalid_link": {
+    "message": "有効な ImageHero パックのリンクを入力してください。"
+  },
+  "pack_view": {
+    "message": "パックを表示"
+  },
+  "pack_close": {
+    "message": "閉じる"
+  },
+  "pack_manage": {
+    "message": "公開したパックを管理"
+  },
+  "pack_revoke": {
+    "message": "公開を取り消す"
+  },
+  "pack_revoke_confirm": {
+    "message": "リンクからダウンロードできなくなります。保存済みのコピーは残ります。公開を取り消しますか？"
+  },
+  "pack_revoked": {
+    "message": "パックの公開を取り消しました。"
+  },
+  "pack_no_folder": {
+    "message": "スタンプのある許可済みフォルダを選択してください。"
+  },
+  "pack_publish": {
+    "message": "スタンプパックを公開"
+  },
+  "pack_name": {
+    "message": "パック名"
+  },
+  "pack_author": {
+    "message": "作者名（任意）"
+  },
+  "pack_license": {
+    "message": "利用許諾（必須）"
+  },
+  "pack_publish_notice": {
+    "message": "共有を許諾された選択画像のみ同期します。リンクを知る人は閲覧・ダウンロードできます。"
+  },
+  "pack_rights": {
+    "message": "画像を共有する権利があり、個人情報や機密情報が含まれないことを確認し、限定公開リンクでパック全体を公開することに同意します。"
+  },
+  "pack_missing_fields": {
+    "message": "パック名と共有の権利を確認してください。"
+  },
+  "pack_preparing": {
+    "message": "ファイル確認 $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_uploading": {
+    "message": "アップロード $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_published": {
+    "message": "スタンプパックを公開しました！"
+  },
+  "pack_loading": {
+    "message": "スタンプパックを読み込み中…"
+  },
+  "pack_error": {
+    "message": "操作に失敗しました：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_previous": {
+    "message": "現在関連付けられているパックを表示"
+  },
+  "privacy_packs": {
+    "message": "オンラインパックは任意です。再配布の許諾を明示的に確認して同期を有効にした場合、選択した画像原本・ファイル名・ハッシュ・サイズ・名称・作者・利用許諾を Chrome プロファイルの拡張機能 IndexedDB に一時保存し、同期完了まで再開用に保持します。Workers は検証し、未保存の画像のみ R2 に送信し、D1 に索引を保存します。同一画像は保存領域を共有します。初回共有時にランダムな端末認証情報を自動登録し、端末認証情報と公開取り消し情報は追加暗号化なしで端末内に保存します。D1 は認証情報のハッシュのみを保存します。不正利用防止のため端末とネットワークの送信元ごとに制限を設け、サーバーの秘密鍵と UTC 日付による送信元ハッシュを D1 に保存します（登録情報は約2日、公開履歴は約7日後に定期処理で削除）。平文の IP アドレスは保存しません。Telegram Bot Token とチャット履歴は送信しません。リンクを知る人はダウンロードでき、公開取り消しはリンクを無効化しますが保存済みコピーは遠隔削除できません。クラウドのコレクションは索引のみ保存し、利用時に画像を取得して制限付きメモリキャッシュを使用します。共有未許諾のローカル画像は自動送信されません。分析・広告・データ販売は行いません。"
+  },
+  "terms_packs": {
+    "message": "オンラインパックは任意です。再配布の許諾を明示的に確認した画像をバックグラウンド同期し、リンクを知る人がダウンロードできます。私的画像、企業秘密、違法・無許諾素材のアップロードは禁止します。リンクの公開取り消しは可能ですが保存済みコピーは遠隔削除できません。初回共有時に端末を自動登録します。リクエスト頻度、公開数・容量の上限や不正利用対策により公開が制限される場合があります。端末認証情報と取り消し情報を保護してください。未許諾のローカル画像を自動送信しません。クラウドコレクションは通信とサービスに依存します。"
+  },
+  "pack_root_required": {
+    "message": "既存のサブフォルダではなくルートフォルダを選択してください。"
+  },
+  "pack_sync_publish": {
+    "message": "パックをバックグラウンド同期"
+  },
+  "pack_sync_notice": {
+    "message": "再配布許諾の確認後、選択画像を端末内で一時保存し、未保存の画像だけをバックグラウンド送信します。リンクを知る人はダウンロードできます。通常のローカル画像は自動送信されません。"
+  },
+  "pack_sync_queued": {
+    "message": "バックグラウンド同期に追加しました。チャットを続けられます。"
+  },
+  "pack_sync_pending": {
+    "message": "パックを同期中です。完了後に追加できます。"
+  },
+  "pack_sync_wait": {
+    "message": "パックを同期中のため、このスタンプからはまだパックを識別できません。"
+  },
+  "pack_sync_queue": {
+    "message": "バックグラウンド同期の進捗"
+  },
+  "pack_sync_refresh": {
+    "message": "状態を更新"
+  },
+  "pack_sync_retry": {
+    "message": "再試行"
+  },
+  "pack_sync_cancel": {
+    "message": "同期を取消"
+  },
+  "pack_sync_cancel_confirm": {
+    "message": "同期を取り消しますか？端末内の元画像は削除されません。"
+  },
+  "pack_sync_status_staging": {
+    "message": "準備中"
+  },
+  "pack_sync_status_queued": {
+    "message": "待機中"
+  },
+  "pack_sync_status_uploading": {
+    "message": "アップロード中"
+  },
+  "pack_sync_status_retry": {
+    "message": "再試行待ち"
+  },
+  "pack_sync_status_auth_required": {
+    "message": "端末の自動登録待ち"
+  },
+  "pack_sync_status_failed": {
+    "message": "同期失敗"
+  },
+  "pack_sync_status_cancelling": {
+    "message": "取消処理中"
+  },
+  "pack_sync_status_published": {
+    "message": "同期完了"
+  },
+  "pack_sync_status_cancelled": {
+    "message": "取消済み"
+  },
+  "pack_cloud_readonly": {
+    "message": "クラウドのコレクションです。画像の追加・削除はローカルフォルダで行ってください。"
+  },
+  "pack_tg_share": {
+    "message": "再配布許諾があるため、インポート後に自動同期してパックを共有する"
+  },
+  "pack_optional_info": {
+    "message": "その他の情報（任意）"
+  },
+  "pack_sync_error_rate_limited": {
+    "message": "リクエストが多すぎます。自動的に再試行します。"
+  },
+  "pack_sync_error_enrollment_quota_reached": {
+    "message": "端末登録の上限に達しました。後で再試行します。"
+  },
+  "pack_sync_error_public_publish_quota_reached": {
+    "message": "公開または容量の上限に達しました。後で再試行します。"
+  },
+  "pack_sync_error_service_quota_reached": {
+    "message": "サービスの容量上限に達しました。後で再試行します。"
+  },
+  "pack_sync_error_device_quota_reached": {
+    "message": "端末数の上限に達しました。後で再試行します。"
+  },
+  "pack_sync_error_device_revoked": {
+    "message": "この端末の公開権限は無効です。"
+  },
+  "pack_sync_error_public_publishing_disabled": {
+    "message": "新規パック公開は一時停止中です。"
+  },
+  "pack_checking_collection": {
+    "message": "コレクションを確認中…"
+  },
+  "pack_sticker_count": {
+    "message": "スタンプ $arg1$ 枚",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download": {
+    "message": "ダウンロード"
+  },
+  "pack_downloading": {
+    "message": "パックを追加中…"
+  },
+  "pack_downloaded": {
+    "message": "スタンプ $arg1$ 枚を追加しました",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download_hint": {
+    "message": "スタンプパネルに追加し、画像は使用時にダウンロードします。"
+  },
+  "pack_already_saved": {
+    "message": "このパックは追加済みです。"
+  },
+  "pack_download_failed": {
+    "message": "パックを追加できませんでした。もう一度お試しください。"
   }
 }

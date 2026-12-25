@@ -31,6 +31,10 @@
       <datalist id="categories"></datalist>
       <p class="hint">留空會自動搜尋已匯入的貼圖包分類，找不到時建立新的資料夾。也可以選擇既有分類或輸入自訂名稱。</p>
       <label class="remember-token"><input id="rights-confirm" type="checkbox" required> 我確認此貼圖包已取得下載、轉換及跨服務使用的合法授權，且內容符合相關平台規範。</label>
+      <section id="cloud-sync-options" hidden>
+        <label class="remember-token"><input id="cloud-share" type="checkbox"> <span id="cloud-share-label"></span></label>
+        <p class="hint" id="cloud-share-hint"></p>
+      </section>
       <div class="actions">
         <button id="import-button" type="submit">一鍵匯入貼圖包</button>
         <button id="cancel-button" type="button" class="secondary" hidden>停止</button>
@@ -48,6 +52,9 @@
   <script src="i18n-page.js"></script>
   <script src="terms-policy.js"></script>
   <script src="convert.js"></script>
+  <script src="pack-config.js"></script>
+  <script src="pack-core.js"></script>
+  <script src="pack-sync-client.js"></script>
   <script src="vendor/lottie-light-canvas.min.js"></script>
   <script src="telegram.js"></script>
 </body>

@@ -47,7 +47,7 @@ Visit the [Chrome Web Store](https://chromewebstore.google.com/detail/giabdmiapl
 ### Use your own stickers
 
 1. Prepare a dedicated folder containing images you love and have permission to use.
-2. Open the sticker panel and choose **+ Import â†’ Add folder**, then grant access.
+2. Open the sticker panel and click **+** beside the category tabs to add a folder, then grant access.
 3. Click the chat composer, select a sticker to insert it, review the message and press Enter to send.
 
 Try typing `;happy` in the chat composer to find matching stickers. Use the arrow keys to browse, Enter or Tab to insert, and Esc to close the search.
@@ -64,7 +64,7 @@ For more settings, shortcuts and import instructions, see the [detailed user gui
 
 - Sticker management, image conversion and resizing run locally. Preferences and Hero quest progress are stored in your Chrome profile.
 - Telegram imports connect to its official API only when you initiate an import. Your Bot Token is kept for the current Chrome session by default, and you can choose to remember or clear it.
-- This version has no developer-operated data collection server, analytics or advertising software. Images inserted into the composer are handled by Google Chat.
+- Optional online packs use Cloudflare Workers, D1 and R2 only for explicitly authorized synchronization and online pack operations. No analytics or advertising software is included. Images inserted into the composer are handled by Google Chat.
 - The extension currently supports the standalone Google Chat website. Chat embedded in Gmail is currently unsupported.
 
 See the [privacy policy](gchat-stickers/privacy.html) bundled with the extension and the [user guide](gchat-stickers/README.md) for more information. Please respect the original creators' usage rights and your organization's policies.
@@ -89,3 +89,7 @@ If Sticker Hero brings a little joy to your day, consider giving the project a â
 ---
 
 Sticker Hero is an independent, unofficial extension with no affiliation with or endorsement from Google or Telegram.
+
+## Online sticker packs (optional)
+
+Publish an authorized pack with background synchronization, deduplication and automatic retry. Recipients can preview and collect the entire cloud pack without downloading a local copy; stickers load on demand. Configure the service using the [Cloudflare deployment guide](cloudflare/README.md).

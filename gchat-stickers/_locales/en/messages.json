@@ -3,7 +3,7 @@
     "message": "Sticker Hero"
   },
   "ext_description": {
-    "message": "Organize, search and use authorized local stickers in Google Chat, with GIF support and Telegram sticker pack import."
+    "message": "Manage, search and collect authorized stickers in Google Chat, with GIFs, Telegram import and optional online packs."
   },
   "action_title": {
     "message": "Sticker Hero | Import Telegram stickers"
@@ -38,8 +38,48 @@
   "local_files": {
     "message": "Local images"
   },
+  "local_library": {
+    "message": "My stickers"
+  },
+  "local_empty": {
+    "message": "Choose your images to start collecting."
+  },
+  "local_file_too_large": {
+    "message": "Each image must be 20 MB or smaller."
+  },
+  "local_library_full": {
+    "message": "Local collection is full (512 MiB / 2,000 images)."
+  },
+  "local_invalid_image": {
+    "message": "The image is invalid or the format is unsupported."
+  },
+  "local_storage_failed": {
+    "message": "Could not access the local collection. Try again later."
+  },
+  "local_import_failed": {
+    "message": "No supported images to import."
+  },
+  "local_import_partial": {
+    "message": "Added $arg1$ images; $arg2$ could not be imported.",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "local_import_error": {
+    "message": "Import failed: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "upload_title": {
-    "message": "Copy images to the current folder"
+    "message": "Choose images and keep them locally"
   },
   "telegram_pack": {
     "message": "Telegram sticker pack"
@@ -293,7 +333,7 @@
     }
   },
   "empty_library": {
-    "message": "Use + Import to add a sticker folder.\nManage images directly in that folder.\nYou can add multiple folders, one tab for each."
+    "message": "Click + beside the category tabs to add a sticker folder.\nManage images directly in that folder."
   },
   "needs_permission": {
     "message": "Permission is needed to read “$FOLDER$”.",
@@ -326,7 +366,7 @@
     }
   },
   "add_folder_first": {
-    "message": "Choose + Import → Add folder first."
+    "message": "Click + beside the category tabs to add a folder first."
   },
   "image_name": {
     "message": "Image"
@@ -791,13 +831,13 @@
     "message": "Sticker Hero · Google Chat sticker assistant"
   },
   "privacy_version": {
-    "message": "Policy version 1.3 · Extension v1.0.4"
+    "message": "Policy version 1.7 · Extension v1.3.1"
   },
   "privacy_h1": {
     "message": "Data we process"
   },
   "privacy_p1": {
-    "message": "The tool provides local image management, search, conversion and Google Chat sticker insertion. It reads image files and names in your selected folder and its first-level subfolders only after you select and authorize a dedicated sticker folder. It remembers your folders, categories, theme, button icon, pins, recent items, sizes and terms consent information. Selected images can be copied into the current sticker folder or deleted from it after confirmation. Daily quest progress, sticker use and import counts, the local identifier of the featured sticker, experience points and achievements are stored only in the current Chrome profile and are not sent to the developer."
+    "message": "The tool provides local image management, search, conversion and Google Chat sticker insertion. Images and names explicitly selected via Local images are copied to extension-origin IndexedDB in the current Chrome profile, without folder authorization or automatic upload. A dedicated folder and its first-level subfolders are read only if you separately choose and authorize that folder. It remembers your folders, categories, theme, button icon, pins, recent items, sizes and terms consent information. You can manage and delete images in the built-in collection or authorized folders. Daily quest progress, sticker use and import counts, the local identifier of the featured sticker, experience points and achievements are stored only in the current Chrome profile and are not sent to the developer."
   },
   "privacy_p2": {
     "message": "When you type a semicolon and keyword in Google Chat, the tool reads the search string in the current input solely to match local stickers. Image conversion and resizing also run locally. Selected images are inserted into the composer through the native Google Chat message interface, and you decide whether to send them."
@@ -815,13 +855,13 @@
     "message": "Storage and retention"
   },
   "privacy_p4": {
-    "message": "Settings are stored in the current Chrome profile. Google Chat folder handles are stored in the chat.google.com origin IndexedDB and Telegram import folder handles in the extension origin IndexedDB. Choose only dedicated sticker folders. Downloaded or added images remain in your chosen local folder until you delete them. You can manage retained information by clearing the token, removing folder tabs, uninstalling the extension or clearing relevant site data. Uninstalling does not delete local image files."
+    "message": "Settings are stored in the current Chrome profile. Google Chat folder handles are stored in the chat.google.com origin IndexedDB and Telegram import folder handles in the extension origin IndexedDB. Choose only dedicated sticker folders. Downloaded or added images remain in your chosen local folder until you delete them. You can manage retained information by clearing the token, removing folder tabs, uninstalling the extension or clearing relevant site data. Uninstalling does not delete local image files. The built-in My stickers collection is stored in extension-origin IndexedDB in the current Chrome profile, separately from the evictable cloud image cache. Delete items from the sticker panel. Uninstalling the extension or clearing its data may erase the built-in collection, but not the original files on your computer."
   },
   "privacy_h4": {
     "message": "Data transfer, third parties and security"
   },
   "privacy_p5": {
-    "message": "This version has no developer-operated data collection server, analytics or advertising software. Google Chat handles images you add and choose to send through its message interface. Telegram handles user-initiated sticker download requests over HTTPS. Third-party data processing is governed by their respective policies. The tool does not sell user data or use it for personalized advertising."
+    "message": "Google Chat handles images you add and choose to send through its message interface. Telegram handles user-initiated sticker download requests over HTTPS. Third-party data processing is governed by their respective policies. The tool does not sell user data or use it for personalized advertising."
   },
   "google_privacy": {
     "message": "Google Privacy Policy"
@@ -833,7 +873,7 @@
     "message": "This extension handles user data in accordance with the"
   },
   "privacy_p6b": {
-    "message": "and its Limited Use requirements. Data is used only to provide the disclosed sticker management, import, chat insertion and Hero quest features."
+    "message": "and its Limited Use requirements. Data is used only for disclosed sticker management, import, publishing, collecting, chat insertion and Hero quests."
   },
   "privacy_h5": {
     "message": "Contact and updates"
@@ -931,5 +971,246 @@
   },
   "hero_switch": {
     "message": "Switch to collecting"
+  },
+  "pack_menu": {
+    "message": "＋ Stickers ▾"
+  },
+  "pack_title": {
+    "message": "Online sticker pack"
+  },
+  "pack_online": {
+    "message": "Add online sticker pack"
+  },
+  "pack_category_manage": {
+    "message": "Manage selected category"
+  },
+  "pack_manage_empty": {
+    "message": "No shares to manage."
+  },
+  "pack_manage_published": {
+    "message": "Published sticker packs"
+  },
+  "pack_publish_manage": {
+    "message": "Publish / manage folder"
+  },
+  "pack_not_configured": {
+    "message": "Sticker pack service is not configured."
+  },
+  "pack_link": {
+    "message": "Pack link"
+  },
+  "pack_invalid_link": {
+    "message": "Enter a valid ImageHero pack link."
+  },
+  "pack_view": {
+    "message": "View pack"
+  },
+  "pack_close": {
+    "message": "Close"
+  },
+  "pack_manage": {
+    "message": "Manage my published packs"
+  },
+  "pack_revoke": {
+    "message": "Unpublish"
+  },
+  "pack_revoke_confirm": {
+    "message": "This link will stop working. Existing local copies will remain. Unpublish?"
+  },
+  "pack_revoked": {
+    "message": "Pack unpublished."
+  },
+  "pack_no_folder": {
+    "message": "Choose an authorized folder containing stickers first."
+  },
+  "pack_publish": {
+    "message": "Publish sticker pack"
+  },
+  "pack_name": {
+    "message": "Pack name"
+  },
+  "pack_author": {
+    "message": "Author (optional)"
+  },
+  "pack_license": {
+    "message": "License / permission (required)"
+  },
+  "pack_publish_notice": {
+    "message": "Only selected images approved for sharing are synced. Anyone with the link can view and download the pack."
+  },
+  "pack_rights": {
+    "message": "I have permission to share these images, have checked for private or confidential data, and agree to publish the entire pack via an unlisted link."
+  },
+  "pack_missing_fields": {
+    "message": "Confirm the pack name and sharing rights."
+  },
+  "pack_preparing": {
+    "message": "Checking files $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_uploading": {
+    "message": "Uploading $arg1$ / $arg2$ stickers",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_published": {
+    "message": "Sticker pack published!"
+  },
+  "pack_loading": {
+    "message": "Loading sticker pack…"
+  },
+  "pack_error": {
+    "message": "Operation failed: $arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_previous": {
+    "message": "View currently linked pack"
+  },
+  "privacy_packs": {
+    "message": "Online packs are optional. When you explicitly confirm redistribution rights and enable background sync, selected original images, filenames, hashes, sizes, title, author and license are staged in extension IndexedDB in the current Chrome profile and retained until sync resumes or completes. Workers validates and uploads only missing images to R2; D1 stores indexes and identical files share storage. A random device credential is registered automatically on first sharing; device and unpublish credentials are stored locally without additional encryption. D1 stores only the credential hash. To prevent abuse, request and publication limits use device and network source; D1 stores network-source hashes keyed by the server secret and UTC day (enrollment hashes are cleared after about 2 days, publication history after about 7 days), not plaintext IP addresses. Telegram Bot Tokens and chat history are not sent. Anyone with a share link can download the pack; unpublishing disables that link and cannot remove existing local copies. Cloud collections store only pack indexes in the current Chrome profile; images load on demand into a bounded memory cache. Local libraries not authorized for sharing are not automatically uploaded. No analytics, advertising or data sales."
+  },
+  "terms_packs": {
+    "message": "Online packs are optional. After users explicitly confirm redistribution permission, selected images sync in the background and can be downloaded by anyone with the link. Do not upload private images, confidential company information, illegal or unauthorized materials. Links can be unpublished but existing copies cannot be removed remotely. A device is registered automatically on first sharing. Request rates, publication quotas, capacity and abuse may restrict publishing. Protect device and unpublish credentials. Local files without sharing approval are not uploaded automatically. Cloud collections depend on network and service availability."
+  },
+  "pack_root_required": {
+    "message": "Choose a root folder rather than an existing subcategory."
+  },
+  "pack_sync_publish": {
+    "message": "Background sync pack"
+  },
+  "pack_sync_notice": {
+    "message": "After redistribution approval, selected images are staged locally; only missing cloud objects are uploaded in the background. Anyone with the link can download. Ordinary local files are not uploaded automatically."
+  },
+  "pack_sync_queued": {
+    "message": "Queued for background sync. You can keep chatting."
+  },
+  "pack_sync_pending": {
+    "message": "This pack is syncing. You can add it when it is ready."
+  },
+  "pack_sync_wait": {
+    "message": "The pack is still syncing; this sticker cannot identify its pack yet."
+  },
+  "pack_sync_queue": {
+    "message": "Background sync progress"
+  },
+  "pack_sync_refresh": {
+    "message": "Refresh status"
+  },
+  "pack_sync_retry": {
+    "message": "Retry"
+  },
+  "pack_sync_cancel": {
+    "message": "Cancel sync"
+  },
+  "pack_sync_cancel_confirm": {
+    "message": "Cancel this sync job? Original local stickers will not be deleted."
+  },
+  "pack_sync_status_staging": {
+    "message": "Staging"
+  },
+  "pack_sync_status_queued": {
+    "message": "Queued"
+  },
+  "pack_sync_status_uploading": {
+    "message": "Uploading"
+  },
+  "pack_sync_status_retry": {
+    "message": "Retry pending"
+  },
+  "pack_sync_status_auth_required": {
+    "message": "Waiting for automatic device registration"
+  },
+  "pack_sync_status_failed": {
+    "message": "Sync failed"
+  },
+  "pack_sync_status_cancelling": {
+    "message": "Cancelling"
+  },
+  "pack_sync_status_published": {
+    "message": "Synced"
+  },
+  "pack_sync_status_cancelled": {
+    "message": "Cancelled"
+  },
+  "pack_cloud_readonly": {
+    "message": "This is a cloud collection. Choose a local folder to add or delete files."
+  },
+  "pack_tg_share": {
+    "message": "I have redistribution permission; sync after import and allow whole-pack sharing"
+  },
+  "pack_optional_info": {
+    "message": "Other details (optional)"
+  },
+  "pack_sync_error_rate_limited": {
+    "message": "Too many requests. Will retry automatically."
+  },
+  "pack_sync_error_enrollment_quota_reached": {
+    "message": "Device registration quota reached. Will retry later."
+  },
+  "pack_sync_error_public_publish_quota_reached": {
+    "message": "Publication or storage quota reached. Will retry later."
+  },
+  "pack_sync_error_service_quota_reached": {
+    "message": "Service capacity reached. Will retry later."
+  },
+  "pack_sync_error_device_quota_reached": {
+    "message": "Device quota reached. Will retry later."
+  },
+  "pack_sync_error_device_revoked": {
+    "message": "Publishing is disabled for this device."
+  },
+  "pack_sync_error_public_publishing_disabled": {
+    "message": "New pack publishing is temporarily disabled."
+  },
+  "pack_checking_collection": {
+    "message": "Checking your collection…"
+  },
+  "pack_sticker_count": {
+    "message": "$arg1$ stickers",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download": {
+    "message": "Download"
+  },
+  "pack_downloading": {
+    "message": "Adding sticker pack…"
+  },
+  "pack_downloaded": {
+    "message": "Added $arg1$ stickers",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download_hint": {
+    "message": "Adds the pack to your sticker panel. Images download on demand."
+  },
+  "pack_already_saved": {
+    "message": "You already have this pack."
+  },
+  "pack_download_failed": {
+    "message": "Unable to add this pack right now. Please try again."
   }
 }

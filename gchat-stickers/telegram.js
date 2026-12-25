@@ -1,3 +1,33 @@
+const cloudShare=document.querySelector('#cloud-share');
+const cloudText=(key,...v)=>GcsI18n.t('pack_'+key,...v);
+function initCloudSync(){
+  if(!GcsPackOrigin)return;
+  document.querySelector('#cloud-sync-options').hidden=false;
+  document.querySelector('#cloud-share-label').textContent=cloudText('tg_share');
+  document.querySelector('#cloud-share-hint').textContent=cloudText('sync_notice');
+}
+// Find exactly one output for each selected Telegram sticker; never share other images
+// in a user-chosen mixed category.
+async function queueTelegramPack(target,pack,canonicalName){
+  const files=[];
+  for(const sticker of pack.stickers){
+    const id=String(sticker.file_unique_id).replace(/[^a-zA-Z0-9_-]/g,'');
+    const expected=stickerFilename(canonicalName,id,(sticker.is_animated||sticker.is_video)?'gif':'png');
+    let handle,name=expected;
+    try{handle=await target.getFileHandle(expected);}catch(e){
+      if(e.name!=='NotFoundError')throw e;
+      for await(const [candidate,fh] of target.entries()){
+        if(fh.kind==='file'&&belongsToPack(candidate,canonicalName,new Set([id]))){handle=fh;name=candidate;break;}
+      }
+    }
+    if(!handle)throw new Error('staging_incomplete');
+    files.push({name,handle});
+  }
+  const job=await GcsSyncClient.enqueue({items:files,title:String(pack.title||canonicalName).slice(0,80),license:GcsPackCore.SHARE_ATTESTATION,rightsConfirmed:true,
+    progress:(n,total)=>report(cloudText('preparing',n,total))});
+  await GcsSyncClient.writeMarker(target,job);
+  return job;
+}
 'use strict';
 
 const form = document.querySelector('#import-form');
@@ -429,6 +459,7 @@ async function importPack(event) {
   }
   if (controller || savingToken) return;
   if (!rightsConfirm.checked) { report(GcsI18n.t('rights_required')); return; }
+  const cloudApproved=!!GcsPackOrigin&&cloudShare.checked;
   errors.replaceChildren();
   report(GcsI18n.t('import_preparing'));
   progress.value = 0;
@@ -437,6 +468,7 @@ async function importPack(event) {
   const signal = controller.signal;
   importButton.disabled = chooseButton.disabled = packInput.disabled = categoryInput.disabled = rightsConfirm.disabled = true;
   setTokenControlsDisabled(true);
+  cloudShare.disabled=true;
   cancelButton.hidden = false;
   let added = 0, skipped = 0, failed = 0;
   try {
@@ -486,6 +518,10 @@ async function importPack(event) {
     await refreshCategories();
     categoryInput.value = '';
     report(GcsI18n.t('import_complete', directory.name, target.name, added, skipped, failed));
+    if(cloudApproved&&failed===0){
+      try{await queueTelegramPack(target,pack,canonicalName);report(GcsI18n.t('import_complete',directory.name,target.name,added,skipped,failed)+' · '+cloudText('sync_queued'));}
+      catch(e){report(GcsI18n.t('import_complete',directory.name,target.name,added,skipped,failed)+' · '+cloudText('error',e.message));}
+    }
   } catch (error) {
     report(signal.aborted ? GcsI18n.t('import_stopped', added, skipped, failed) :
       GcsI18n.t('import_failed', String(error.message || '').replace(/\d+:[A-Za-z0-9_-]{20,}/g, GcsI18n.t('redacted'))));
@@ -497,6 +533,8 @@ async function importPack(event) {
     controller = null;
     importButton.disabled = chooseButton.disabled = packInput.disabled = categoryInput.disabled = rightsConfirm.disabled = false;
     rightsConfirm.checked = false;
+    cloudShare.disabled=false;
+    cloudShare.checked=false;
     setTokenControlsDisabled(false);
     cancelButton.hidden = true;
   }
@@ -508,6 +546,7 @@ async function initializeTelegram() {
     return;
   }
   try {
+    await initCloudSync();
     const [remembered, session] = await Promise.all([
       telegramSetting(TOKEN_KEY), chrome.storage.session.get(TOKEN_KEY)
     ]);

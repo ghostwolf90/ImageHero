@@ -5,3 +5,10 @@
 /上架準備/
 /GIF貼圖 7.zip
 /Release/
+
+# Cloudflare local credentials, bindings and dependencies
+/cloudflare/node_modules/
+/cloudflare/.wrangler/
+/cloudflare/.dev.vars*
+!/cloudflare/.dev.vars.example
+/cloudflare/.local-pack-publish.json*
