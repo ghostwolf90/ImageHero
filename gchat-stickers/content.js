@@ -264,7 +264,19 @@
     try{
       const builtin=await localLibrary.load();
       if(!active())return;
-      folders=[builtin,...folders.filter(f=>!f.builtin)];
+      const categories = new Map();
+      for (const item of builtin.items) {
+        const group = item.builtin.group;
+        if (!group) continue;
+        if (!categories.has(group.id)) categories.set(group.id, {
+          ...builtin, id:group.id, handle:{...builtin.handle,name:group.name},
+          packMeta:null, packAssociations:[], items:[]
+        });
+        item.fid = group.id;
+        categories.get(group.id).items.push(item);
+      }
+      builtin.items = builtin.items.filter(item => !item.builtin.group);
+      folders=[builtin,...categories.values(),...folders.filter(f=>!f.builtin)];
     }catch(e){
       lifecycle.failure(e);
       if(!active())return;
@@ -849,6 +861,7 @@
         <div class="srow"><span class="slabel">按鈕大小</span>
           <span class="seg" data-seg="fabSize"><button data-v="36">小</button><button data-v="44">中</button><button data-v="56">大</button></span>
         </div>
+        <div class="srow"><button class="b" type="button" data-backup></button></div>
         <div class="srow" data-online-settings hidden>
           <button class="b" type="button" data-act="pack-online"></button>
         </div>
@@ -916,6 +929,55 @@
       render();
     }
   });
+  const backupButton = $('[data-backup]');
+  backupButton.textContent = chrome.i18n.getMessage('backup_title');
+  backupButton.addEventListener('click', async event => {
+    if (!event.isTrusted || !active()) return;
+    try {
+      if (!await chrome.runtime.sendMessage({type:'gcs-backup'})) toast(GcsI18n.t('refresh_page'));
+    } catch (error) { lifecycle.failure(error); }
+  });
+
+  // Directory permissions belong to Chat's origin. Only the extension's own
+  // backup window may request files, one at a time, from this tab.
+  async function backupSource(msg) {
+    await loadFolders();
+    const roots = folders.filter(f => !f.parentId && !f.remote && !f.builtin);
+    if (msg.op === 'roots') return roots.map(f => ({id:f.id, name:f.handle.name}));
+    const root = roots.find(f => f.id === msg.root);
+    if (!root) throw new Error('folder_missing');
+    const handle = msg.child ? await root.handle.getDirectoryHandle(msg.child) : root.handle;
+    if (msg.op === 'read') {
+      const file = await (await handle.getFileHandle(msg.name)).getFile();
+      if (file.size > GcsLocalLibrary.MAX_FILE) throw new Error('file_size');
+      return GcsPackCore.encode(new Uint8Array(await file.arrayBuffer()));
+    }
+    const children = [], files = [];
+    for await (const [name, entry] of handle.entries()) {
+      if (name.startsWith('.')) continue;
+      if (entry.kind === 'directory' && !msg.child && !root.hiddenChildren?.includes(name)) {
+        let registered = false;
+        for (const other of roots) {
+          if (await other.handle.isSameEntry(entry)) registered = true;
+        }
+        if (!registered) children.push(name);
+      }
+      if (entry.kind === 'file' && IMG_EXT.test(name)) {
+        try { files.push({name, size:(await entry.getFile()).size}); }
+        catch { files.push({name, size:0}); }
+      }
+    }
+    return {children,files};
+  }
+  function onBackup(msg, sender, reply) {
+    if (!active() || msg?.type !== 'backup-source' || sender.id !== chrome.runtime.id ||
+        !sender.url?.startsWith(chrome.runtime.getURL('backup.html?'))) return;
+    backupSource(msg).then(data => reply({data}), () => reply({error:true}));
+    return true;
+  }
+  chrome.runtime.onMessage.addListener(onBackup);
+  lifecycle.onStop(() => chrome.runtime.onMessage.removeListener(onBackup));
+
   const packManageButton = $('[data-act="pack-manage"]');
   packManageButton.title = GcsI18n.t('pack_category_manage');
   packManageButton.setAttribute('aria-label', packManageButton.title);

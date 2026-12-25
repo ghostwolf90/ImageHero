@@ -85,5 +85,55 @@ globalThis.GcsLocalStore = (() => {
       default:throw new Error('invalid_operation');
     }
   }
-  return {handle};
+  // Only called from the extension page. Hash before opening the write
+  // transaction, then check identities again inside it to handle concurrent edits.
+  async function merge(images){
+    const snapshot = await list();
+    const hashes = new Map();
+    for (const entry of snapshot.entries) {
+      const blob = await readBlob(entry);
+      hashes.set(entry.id, await C.sha(await blob.arrayBuffer()));
+    }
+    const names = await transact(['entries','files'],'readwrite',async tx=>{
+      const entries = tx.objectStore('entries'), files = tx.objectStore('files');
+      const rows = await req(entries.getAll());
+      if (rows.length !== hashes.size || rows.some(row=>!hashes.has(row.id))) throw new Error('library_changed');
+      const used = new Map(rows.map(row=>[row.name.toLowerCase(),row]));
+      let total = rows.reduce((n,row)=>n+row.bytes,0);
+      const result = new Map();
+      for (const image of images) {
+        const {name,blob,hash,group,key} = image;
+        if (!validName(name) || !blob.size || blob.size > MAX_FILE) throw new Error('local_invalid_image');
+        const dot = name.lastIndexOf('.'), ext = name.slice(dot);
+        let candidate = name, n = 2;
+        while (used.has(candidate.toLowerCase())) {
+          const row = used.get(candidate.toLowerCase());
+          if (hashes.get(row.id) === hash && row.group?.id === group?.id) {
+            result.set(key,row.name);
+            break;
+          }
+          const suffix = ' (' + n++ + ')';
+          candidate = name.slice(0,Math.min(dot,180-ext.length-suffix.length)) + suffix + ext;
+        }
+        if (result.has(key)) continue;
+        total += blob.size;
+        if (used.size >= MAX_ITEMS || total > MAX_BYTES) throw new Error('local_library_full');
+        const type = mime(name);
+        const row = {id:id(),name:candidate,type,bytes:blob.size,lastModified:Date.now()};
+        if (group) row.group = group;
+        await req(files.put(blob.slice(0,blob.size,type),row.id));
+        await req(entries.put(row));
+        used.set(candidate.toLowerCase(),row);
+        hashes.set(row.id,hash);
+        result.set(key,candidate);
+      }
+      return result;
+    });
+    await notify();
+    return names;
+  }
+  function readBlob(entry){
+    return transact(['files'],'readonly',tx=>req(tx.objectStore('files').get(entry.id)));
+  }
+  return {handle,merge,readBlob,validName};
 })();

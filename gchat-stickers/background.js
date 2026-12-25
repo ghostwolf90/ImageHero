@@ -36,13 +36,20 @@ chrome.action.onClicked.addListener(() => {
 });
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (msg?.type === 'gcs-backup' && sender.id === chrome.runtime.id && sender.url?.startsWith('https://chat.google.com/') && sender.tab) {
+    GcsTerms.hasConsent().then(ok => {
+      if (!ok) throw new Error('consent_required');
+      return showExtensionPage('backup.html?tab=' + sender.tab.id);
+    }).then(() => sendResponse(true), () => sendResponse(false));
+    return true;
+  }
   if(msg?.type==='gcs-local-library' && sender.id===chrome.runtime.id && sender.url?.startsWith('https://chat.google.com/')){
     GcsTerms.hasConsent().then(ok=>{if(!ok)throw new Error('consent_required');return GcsLocalStore.handle(msg);})
       .then(data=>sendResponse({ok:true,data}),error=>sendResponse({ok:false,error:String(error.message||error)}));
     return true;
   }
   if(msg?.type==='gcs-pack-sync' && sender.id===chrome.runtime.id &&
-    (sender.url?.startsWith('https://chat.google.com/') || sender.url===chrome.runtime.getURL('telegram.html'))){
+    (sender.url?.startsWith('https://chat.google.com/') || sender.url===chrome.runtime.getURL('telegram.html') || sender.url?.startsWith(chrome.runtime.getURL('backup.html?')))){
     GcsTerms.hasConsent().then(ok=>{if(!ok)throw new Error('consent_required');return GcsSync.handle(msg);})
       .then(data=>sendResponse({ok:true,data}),error=>sendResponse({ok:false,error:String(error.message||error)}));
     return true;
