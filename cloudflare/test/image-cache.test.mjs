@@ -266,3 +266,22 @@ test('built-in local category is visible only with stickers and falls back to ot
   local.items.push({name:'restored.png'});
   assert.equal(ctx.selectedFolder(),local);
 });
+
+test('backup merge preserves conflicting files and reuses renamed entries on retry', async()=>{
+  const {indexedDB}=disk();
+  const {ctx,library}=localContext(indexedDB,{messages:[],revisions:[]});
+  await library.add('cat.gif',new File(['old'],'cat.gif'));
+  const blob=new Blob(['new']);
+  const hash=await ctx.GcsPackCore.sha(await blob.arrayBuffer());
+  const image={key:'f1/cat.gif',name:'cat.gif',blob,hash,group:{id:'restored-'+hash,name:'cats'}};
+  for(let retry=0;retry<2;retry++){
+    const names=await ctx.GcsLocalStore.merge([image]);
+    assert.equal(names.get(image.key),'cat (2).gif');
+    const folder=await library.load();
+    assert.equal(folder.items.length,2);
+    assert.equal(await (await folder.handle.getFileHandle('cat.gif')).getFile().then(f=>f.text()),'old');
+    const imported=folder.items.find(it=>it.builtin.group);
+    assert.equal(imported.builtin.group.name,'cats');
+    assert.equal(await (await imported.handle.getFile()).text(),'new');
+  }
+});

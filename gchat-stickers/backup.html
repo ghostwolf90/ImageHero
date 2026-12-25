@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>ImageHero</title>
+<style>
+body{margin:36px auto;padding:0 24px;max-width:580px;font:15px/1.6 system-ui;color:#19304a;background:#f4f7fc}
+section{background:white;border:1px solid #dbe4ef;border-radius:16px;padding:20px;margin:16px 0}
+h1,h2{margin:0 0 10px;font-size:22px}h2{font-size:18px}
+label,input,button{font:inherit}label{display:block;margin:10px 0}
+input[type=password]{padding:6px;border:1px solid #abbacf;border-radius:6px;width:90%}
+button{padding:8px 18px;background:#1659c5;color:white;border:0;border-radius:9px;cursor:pointer}
+button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#status{position:sticky;bottom:0;background:#e4edff;padding:12px;border-radius:10px}#status:empty{display:none}
+</style>
+<h1></h1>
+<section>
+<h2 id="out"></h2>
+<label><input id="external" type="checkbox" checked><span id="include"></span></label>
+<pre id="inventory"></pre>
+<label><input id="owners" type="checkbox" checked><span id="protect"></span></label>
+<div id="secret">
+<input id="password" type="password" autocomplete="new-password">
+<input id="repeat" type="password" autocomplete="new-password">
+</div>
+<p id="warning"></p>
+<button id="refresh" hidden></button>
+<button id="save" disabled></button>
+</section>
+<section>
+<h2 id="into"></h2>
+<input id="file" type="file" accept=".zip">
+<pre id="preview"></pre>
+<input id="unlock" type="password" autocomplete="off" hidden>
+<p id="policy"></p>
+<button id="restore" disabled></button>
+</section>
+<pre id="status" role="status"></pre>
+<script src="terms-policy.js"></script>
+<script src="pack-config.js"></script>
+<script src="pack-core.js"></script>
+<script src="local-library-bg.js"></script>
+<script src="backup-archive.js"></script>
+<script src="backup.js"></script>
