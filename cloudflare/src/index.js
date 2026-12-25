@@ -89,7 +89,7 @@ function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;'
 function landing(pack) {
   const title = escapeHtml(pack.title);
   const imgs = pack.stickers.map(s => `<figure><img loading="lazy" src="/api/packs/${pack.id}/stickers/${s.position}" alt="${escapeHtml(s.name)}"><figcaption>${escapeHtml(s.name)}</figcaption></figure>`).join('');
-  return new Response(`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} · ImageHero</title><style>body{font:16px system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:760px;color:#182539;background:#f6f8fb}main{background:white;border-radius:18px;padding:24px}h1{margin-top:0}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}figure{margin:0;background:#f0f3f7;border-radius:12px;padding:8px}img{width:100%;aspect-ratio:1;object-fit:contain}figcaption{font-size:12px;overflow-wrap:anywhere}a{color:#1769d2}small{color:#526175}</style><main><small>ImageHero · 貼圖英雄</small><h1>${title}</h1><p>${escapeHtml(pack.author)} · ${pack.stickers.length} 張貼圖</p><p>${escapeHtml(pack.license)}</p><p>在貼圖英雄開啟「線上貼圖包」（新版位於設定），貼上本頁連結即可收藏整組。<a href="https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb">取得擴充功能</a></p><section>${imgs}</section></main></html>`, { headers: { ...SAFE_HEADERS, 'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+  return new Response(`<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>${title} · ImageHero</title><style>body{font:16px system-ui,sans-serif;margin:2rem auto;padding:0 1rem;max-width:760px;color:#182539;background:#f6f8fb}main{background:white;border-radius:18px;padding:24px}h1{margin-top:0}section{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:12px}figure{margin:0;background:#f0f3f7;border-radius:12px;padding:8px}img{width:100%;aspect-ratio:1;object-fit:contain}figcaption{font-size:12px;overflow-wrap:anywhere}a{color:#1769d2}small{color:#526175}</style><main><small>ImageHero · 貼圖英雄</small><h1>${title}</h1><p>${escapeHtml(pack.author)} · ${pack.stickers.length} 張貼圖</p><p>${escapeHtml(pack.license)}</p><p>在貼圖英雄開啟「線上貼圖包」（新版位於設定），貼上本頁連結即可收藏整組。<a href="https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb">取得擴充功能</a></p><section>${imgs}</section><details><summary>檢舉貼圖包</summary><p>請透過 <a href="https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb" rel="noopener noreferrer">Chrome 商店支援</a> 聯繫，提供套件編號 <code>${escapeHtml(pack.id)}</code> 與問題說明。請勿在公開留言張貼個資、金鑰或私密圖片。</p></details></main></html>`, { headers: { ...SAFE_HEADERS, 'Content-Type':'text/html; charset=utf-8','Content-Security-Policy':"default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
 }
 const sync = createSync({ID,HASH,db,json,err,sha,random,token,equal,validatePack,readBounded,matchesImage,getPack,owner,manifest,landing,SAFE_HEADERS});
 async function route(req, env) {
@@ -125,6 +125,8 @@ async function route(req, env) {
   const pack = await getPack(env,id);
   if (!pack) err(404,'not_found');
   if (req.method === 'GET') {
+    // Do not disclose a held pack's contents or whether a moderation case exists.
+    if(pack.moderation_hold_at!=null)err(404,'not_found');
     if (pack.status !== 'published') {
       if(pack.storage_version===2 && pack.status==='draft' && (page || !m?.[2])) {
         if(page) return new Response('<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>ImageHero</title><p>貼圖包同步中，請稍後重新整理。</p></html>',{status:202,headers:{...SAFE_HEADERS,'Content-Type':'text/html; charset=utf-8'}});
@@ -150,6 +152,7 @@ async function route(req, env) {
     await db(env,'UPDATE sync_public_pack_usage SET revoked_at=? WHERE pack_id=?',Date.now(),id).run();
     await removePack(env,id);return json({ ok: true });
   }
+  if(pack.moderation_hold_at!=null)err(409,'pack_unavailable');
   if (pack.storage_version===2) err(409,'use_sync_api');
   if (pack.status !== 'draft') err(409,'immutable_pack');
   if (req.method === 'PUT' && m[3] !== undefined) {
@@ -167,7 +170,7 @@ async function route(req, env) {
     return json({ ok:true });
   }
   if (req.method === 'POST' && m[2] === 'publish') {
-    const result = await db(env,"UPDATE packs SET status = 'published', published_at = ? WHERE id = ? AND status = 'draft' AND NOT EXISTS (SELECT 1 FROM stickers WHERE pack_id = ? AND uploaded = 0)",Date.now(),id,id).run();
+    const result = await db(env,"UPDATE packs SET status = 'published', published_at = ? WHERE id = ? AND status = 'draft' AND moderation_hold_at IS NULL AND NOT EXISTS (SELECT 1 FROM stickers WHERE pack_id = ? AND uploaded = 0)",Date.now(),id,id).run();
     if (!result.meta.changes) err(409,'incomplete_pack');
     return json(await manifest(env,await getPack(env,id)));
   }
@@ -185,7 +188,7 @@ export default {
       return;
     }
     // The existing hourly trigger remains dedicated to cleanup.
-    const { results } = await db(env,"SELECT id FROM packs WHERE status = 'deleted' OR (status = 'draft' AND created_at < ?) LIMIT 4",Date.now()-24*60*60*1000).all();
+    const { results } = await db(env,"SELECT id FROM packs WHERE status = 'deleted' OR (status = 'draft' AND moderation_hold_at IS NULL AND created_at < ?) LIMIT 4",Date.now()-24*60*60*1000).all();
     for (const { id } of results) { try { await removePack(env,id); } catch (e) { console.warn('Pack cleanup failed',e.name); } }
     await sync.gc(env);
   }

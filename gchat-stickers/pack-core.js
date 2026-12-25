@@ -44,6 +44,6 @@ globalThis.GcsPackCore = (() => {
     }
     return folders.some(f=>f.remote&&f.packMeta?.id===pack.id)?'cloud':'none';
   }
-  const SHARE_ATTESTATION='Publisher confirms permission to redistribute this pack via an unlisted link.';
+  const SHARE_ATTESTATION='Publisher confirms lawful reproduction, upload and redistribution via an unlisted link under Sticker Hero Terms v1.6.';
   return { packOwnership, SHARE_ATTESTATION, idPattern, hashPattern, MAX_FILE, MAX_PACK, MAX_COUNT, mime, validName, sha, packLink, parseLink, marker, parseMarker, validManifest, encode, decode, safeFolder };
 })();

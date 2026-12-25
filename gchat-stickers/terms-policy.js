@@ -1,6 +1,6 @@
 // 條款版本獨立於擴充功能版本；文字有實質變更時須更新此版本並重新取得同意。
 globalThis.GcsTerms = (() => {
-  const version = '1.5';
+  const version = '1.6';
   const key = 'gcsTermsAcceptance';
 
   function isAccepted(value) {
@@ -26,7 +26,7 @@ globalThis.GcsTerms = (() => {
   // 遇到失效連線時停止舊工具，等待使用者自行重新整理（避免重載未送出的聊天）。
   function createPageLifecycle() {
     const controller = new AbortController();
-    function showReloadNotice() {
+    function showReloadNotice(reason) {
       if (document.querySelector('[data-gcs-reload-notice]')) return;
       const host = document.createElement('div');
       host.dataset.gcsReloadNotice = '';
@@ -34,7 +34,7 @@ globalThis.GcsTerms = (() => {
       const root = host.attachShadow({ mode: 'closed' });
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = GcsI18n.t('reload_notice');
+      button.textContent = GcsI18n.t(reason === 'consent_required' ? 'consent_reload_notice' : 'reload_notice');
       button.style.cssText = 'font:13px system-ui,sans-serif;border:0;border-radius:8px;background:#1967d2;color:white;padding:10px 14px;cursor:pointer;box-shadow:0 2px 8px #0004';
       button.addEventListener('click', () => location.reload());
       root.append(button);
@@ -43,11 +43,11 @@ globalThis.GcsTerms = (() => {
 
     document.querySelector('[data-gcs-reload-notice]')?.remove();
 
-    function stop() {
+    function stop(reason) {
       if (controller.signal.aborted) return;
       clearInterval(timer);
       controller.abort();
-      try { showReloadNotice(); } catch (error) { /* 網頁可能已關閉 */ }
+      try { showReloadNotice(reason); } catch (error) { /* 網頁可能已關閉 */ }
     }
 
     function check() {
@@ -60,7 +60,11 @@ globalThis.GcsTerms = (() => {
     }
 
     function failure(error) {
-      if (/Extension context invalidated/i.test(String(error?.message || error))) stop();
+      const message = String(error?.message || error);
+      // Consent denial is a normal gate, not a failed operation. A running
+      // tab may belong to an old extension/terms version; do not keep using it.
+      if (message === 'consent_required') { stop('consent_required'); return; }
+      if (/Extension context invalidated/i.test(message)) stop();
       else if (check()) console.warn(GcsI18n.t('operation_failed'), error);
     }
 
@@ -79,6 +83,11 @@ globalThis.GcsTerms = (() => {
             try {
               const error = chrome.runtime?.lastError;
               if (error) { failure(error); settle(fallback); return; }
+              if (result?.ok === false && result.error === 'consent_required') {
+                settle(result);
+                stop('consent_required');
+                return;
+              }
               settle(check() ? result : fallback);
             } catch (error) {
               failure(error);
@@ -183,22 +192,36 @@ globalThis.GcsTerms = (() => {
 
   function waitForConsent(lifecycle) {
     return new Promise(resolve => {
-      let notice = null;
-      let settled = false;
-      function finish(accepted) {
+      let notice = null, settled = false, accepted = false, observed = false;
+      function removeListener() {
+        try { chrome.storage.onChanged.removeListener(onChange); } catch (_) {}
+      }
+      function finish(value) {
         if (settled) return;
         settled = true;
+        accepted = value;
         notice?.remove();
-        if (!lifecycle.signal.aborted) {
-          try { chrome.storage.onChanged.removeListener(onChange); } catch (error) { lifecycle.failure(error); }
-        }
-        resolve(accepted);
+        notice = null;
+        // Keep watching after acceptance; another tab may remove or replace it.
+        if (!value) removeListener();
+        resolve(value);
+      }
+      function apply(value) {
+        if (!lifecycle.check()) return;
+        if (isAccepted(value)) { finish(true); return; }
+        if (accepted) { lifecycle.stop('consent_required'); return; }
+        if (!settled && !notice) notice = consentNotice(lifecycle);
       }
       function onChange(changes, area) {
-        if (area === 'local' && isAccepted(changes[key]?.newValue) && lifecycle.check()) finish(true);
+        if (area !== 'local' || !Object.hasOwn(changes, key)) return;
+        observed = true;
+        apply(changes[key]?.newValue);
       }
 
-      lifecycle.onStop(() => finish(false));
+      lifecycle.onStop(() => {
+        removeListener();
+        finish(false);
+      });
       if (!lifecycle.check()) return;
       try {
         chrome.storage.onChanged.addListener(onChange);
@@ -208,9 +231,9 @@ globalThis.GcsTerms = (() => {
         return;
       }
       lifecycle.call(done => chrome.storage.local.get(key, done), {}).then(stored => {
-        if (!lifecycle.check()) return;
-        if (isAccepted(stored[key])) finish(true);
-        else if (!settled) notice = consentNotice(lifecycle);
+        // A storage event delivered while the initial read was in flight is
+        // authoritative; never activate using an older accepted snapshot.
+        if (!observed && lifecycle.check()) apply(stored?.[key]);
       }).catch(error => { lifecycle.failure(error); finish(false); });
     });
   }

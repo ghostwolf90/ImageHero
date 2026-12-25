@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import worker from '../src/index.js';
 import { networkPrefix } from '../src/abuse.js';
 
-const schema=readFileSync(new URL('../migrations/0001_packs.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0002_sync.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0003_public_enrollment.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0004_storage_monitor.sql',import.meta.url),'utf8');
+const schema=readFileSync(new URL('../migrations/0001_packs.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0002_sync.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0003_public_enrollment.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0004_storage_monitor.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0005_moderation_hold.sql',import.meta.url),'utf8');
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aW7sAAAAASUVORK5CYII=','base64');
 const gif = Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64');
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -346,4 +346,44 @@ test('capacity alert reminder repeats only after a day; status marks old snapsho
   await monitorTick(env,now+23*3600000);assert.equal(monitorState(sqlite).last_alert_at,now);
   await monitorTick(env,now+24*3600000);assert.equal(monitorState(sqlite).last_alert_at,now+24*3600000);
   assert.equal((await (await req('/api/admin/storage','GET',null,monitorKey)).json()).stale,true);
+});
+
+test('operator hold blocks every public access path and permits restoration without deleting originals',async()=>{
+  const {req,create,sqlite,objects}=setup();
+  const {id,ownerToken}=await (await create({stickers:[descriptor('a.png','image/png',png)]})).json();
+  const base='/api/packs/'+id;
+  assert.equal((await req(base+'/stickers/0','PUT',png,ownerToken)).status,200);
+  assert.equal((await req(base+'/publish','POST',null,ownerToken)).status,200);
+  assert.equal((await req(base)).status,200);
+  sqlite.prepare('UPDATE packs SET moderation_hold_at=?, moderation_case_ref=? WHERE id=?').run(Date.now(),'case-001',id);
+  for(const path of [base,base+'/stickers/0','/p/'+id])assert.equal((await req(path)).status,404);
+  assert.equal(objects.size,1);
+  assert.equal((await req(base+'/publish','POST',null,ownerToken)).status,409);
+  sqlite.prepare('UPDATE packs SET moderation_hold_at=NULL WHERE id=?').run(id);
+  assert.equal((await req(base+'/stickers/0')).status,200);
+  const page=await (await req('/p/'+id)).text();
+  assert.match(page,/檢舉貼圖包/);assert.match(page,new RegExp(id));
+  sqlite.prepare('UPDATE packs SET moderation_hold_at=? WHERE id=?').run(Date.now(),id);
+  assert.equal((await req(base,'DELETE',null,ownerToken)).status,200);
+  assert.equal((await req(base)).status,404);
+});
+
+test('sync hold prevents resume and finalize, preserves shared assets and does not block other packs',async()=>{
+  const {req,sqlite,objects}=setup(),id=makeId('a'),other=makeId('b');
+  await req('/api/sync/device','POST',{deviceToken},key);
+  for(const packId of [id,other]){
+    const prep=await req('/api/sync/prepare','POST',{id:packId,ownerToken,pack:syncPack()},deviceToken);
+    assert.equal(prep.status,201);
+    for(const bytes of [png,gif])assert.equal((await req('/api/sync/packs/'+packId+'/objects/'+hash(bytes),'PUT',bytes,ownerToken)).status,200);
+    assert.equal((await req('/api/sync/packs/'+packId+'/finalize','POST',null,ownerToken)).status,200);
+  }
+  sqlite.prepare('UPDATE packs SET moderation_hold_at=?, moderation_case_ref=? WHERE id=?').run(Date.now(),'case-002',id);
+  assert.equal((await req('/api/sync/prepare','POST',{id,ownerToken,pack:syncPack()},deviceToken)).status,409);
+  assert.equal((await req('/api/sync/packs/'+id+'/finalize','POST',null,ownerToken)).status,409);
+  assert.equal((await req('/api/packs/'+id+'/stickers/0')).status,404);
+  assert.equal((await req('/api/packs/'+other+'/stickers/0')).status,200);
+  assert.equal(objects.size,2);
+  sqlite.prepare('UPDATE packs SET moderation_hold_at=NULL WHERE id=?').run(id);
+  assert.equal((await req('/api/packs/'+id+'/stickers/0')).status,200);
+  assert.equal((await req('/api/sync/packs/'+id+'/finalize','POST',null,ownerToken)).status,200);
 });

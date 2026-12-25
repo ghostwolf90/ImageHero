@@ -108,6 +108,7 @@ export function createSync({ID,HASH,db,json,err,sha,random,token,equal,validateP
     if(existing) {
       if(existing.storage_version!==2||existing.device_id!==deviceId||existing.request_hash!==requestHash||existing.owner_hash!==ownerHash)err(409,'job_conflict');
       if(existing.status==='deleted')err(409,'pack_deleted');
+      if(existing.moderation_hold_at!=null)err(409,'pack_unavailable');
       return json({id:existing.id,fingerprint,status:existing.status,missing:existing.status==='published'?[]:await available(env,existing.id)});
     }
     let publicClause='', publicArgs=[], usage=null, storageLimit=lim.bytes;
@@ -170,12 +171,14 @@ export function createSync({ID,HASH,db,json,err,sha,random,token,equal,validateP
       err(429,dev.kind==='public'?'public_publish_quota_reached':'service_quota_reached');
     }
     if(existing.device_id!==deviceId||existing.request_hash!==requestHash||existing.owner_hash!==ownerHash)err(409,'job_conflict');
+    if(existing.moderation_hold_at!=null)err(409,'pack_unavailable');
     return json({id:existing.id,fingerprint,status:existing.status,missing:existing.status==='published'?[]:await available(env,existing.id)},results[0].meta.changes?201:200);
   }
   async function job(req,env,id,action,hash){
     const pack=await getPack(env,id);
     if(!pack||pack.storage_version!==2||pack.status==='deleted')err(404,'not_found');
     await owner(req,pack);
+    if(pack.moderation_hold_at!=null)err(409,'pack_unavailable');
     if(req.method!=='GET'&&pack.device_id){
       const dev=await db(env,'SELECT kind,revoked_at FROM sync_devices WHERE token_hash=?',pack.device_id).first();
       if(!dev||dev.revoked_at!==null)err(403,'device_revoked');
@@ -185,9 +188,10 @@ export function createSync({ID,HASH,db,json,err,sha,random,token,equal,validateP
     if(req.method==='GET'&&!action)return json({id,status:pack.status,missing:pack.status==='published'?[]:await available(env,id)});
     if(req.method==='POST'&&action==='finalize'){
       if(pack.status==='published')return json(await manifest(env,pack));
-      const r=await db(env,`UPDATE packs SET status='published',published_at=? WHERE id=? AND status='draft'
+      const r=await db(env,`UPDATE packs SET status='published',published_at=? WHERE id=? AND status='draft' AND moderation_hold_at IS NULL
         AND NOT EXISTS(SELECT 1 FROM stickers s LEFT JOIN sync_assets a ON a.sha256=s.sha256 WHERE s.pack_id=? AND (a.state IS NULL OR a.state!='ready'))`,Date.now(),id,id).run();
       const latest=await getPack(env,id);
+      if(latest?.moderation_hold_at!=null)err(409,'pack_unavailable');
       if(!r.meta.changes&&latest?.status!=='published')err(409,'incomplete_pack');
       return json(await manifest(env,latest));
     }

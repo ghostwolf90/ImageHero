@@ -53,6 +53,10 @@ globalThis.GcsPackUI = (() => {
       .ih-pack-dialog .ih-img:has(img[alt="⚠"])::after{content:'⚠'}
       .ih-pack-dialog .ih-record{border-top:1px solid var(--border);padding:9px 0;display:flex;gap:8px;align-items:center}
       .ih-pack-dialog .ih-record span{flex:1;overflow-wrap:anywhere}
+      .ih-pack-dialog .ih-report{margin-top:8px;color:var(--muted);font-size:12px}
+      .ih-pack-dialog .ih-report summary{cursor:pointer;width:fit-content;text-decoration:underline}
+      .ih-pack-dialog .ih-report code{user-select:all;overflow-wrap:anywhere}
+      .ih-pack-dialog .ih-report a{color:var(--fg);text-decoration:underline}
     `;
     const dialog = element('dialog',null,'ih-pack-dialog');
     dialog.setAttribute('aria-label',t('title'));
@@ -79,7 +83,7 @@ globalThis.GcsPackUI = (() => {
     }
     const status = () => {const n=element('p','','ih-status');n.setAttribute('role','status');dialog.append(n);return n;};
     const report=(n,message,error=false)=>{n.textContent=message;n.classList.toggle('error',error);};
-    const syncError=code=>['rate_limited','enrollment_quota_reached','public_publish_quota_reached','service_quota_reached','device_quota_reached','device_revoked','public_publishing_disabled'].includes(code)?t('sync_error_'+code):code;
+    const syncError=code=>['rate_limited','enrollment_quota_reached','public_publish_quota_reached','service_quota_reached','device_quota_reached','device_revoked','public_publishing_disabled','pack_unavailable'].includes(code)?t('sync_error_'+code):code;
     const errorMessage=e=>t('error',syncError(String(e?.message||e)));
     const actions=()=>{const n=element('div',null,'ih-actions');dialog.append(n);return n;};
     const button=(label,action,primary=false)=>{
@@ -244,6 +248,13 @@ globalThis.GcsPackUI = (() => {
           cell.title=s.name;img.alt='';cell.append(img);grid.append(cell);
           remoteLibrary.attach(img,{remote:{pack,sticker:s}});
         }
+        const reportPanel=element('details',null,'ih-report');
+        const supportLink=element('a',GcsI18n.t('policy_support'));
+        supportLink.href='https://chromewebstore.google.com/detail/giabdmiaplhplbngilbdilanifkcbceb';
+        supportLink.target='_blank';supportLink.rel='noopener noreferrer';
+        const supportRow=element('p');supportRow.append(supportLink);
+        reportPanel.append(element('summary',t('report')),element('p',t('report_hint')),element('code',pack.id),supportRow);
+        dialog.append(reportPanel);
         const note=status();info=note;report(note,t('checking_collection'));
         const bar=actions();
         bar.append(cancelButton());

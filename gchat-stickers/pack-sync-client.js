@@ -1,9 +1,18 @@
 // Only an explicitly approved snapshot is staged. No background scan of local folders.
 globalThis.GcsSyncClient = (() => {
   const C=GcsPackCore;
+  let pageLifecycle=null;
+  function bindLifecycle(lifecycle){pageLifecycle=lifecycle;}
   async function call(op,value={}){
+    if(pageLifecycle&&!pageLifecycle.check())throw new Error('extension_disabled');
     const res=await chrome.runtime.sendMessage({type:'gcs-pack-sync',op,...value});
-    if(!res?.ok)throw new Error(res?.error||'network_unavailable');return res.data;
+    if(!res?.ok){
+      const error=new Error(res?.error||'network_unavailable');
+      if(error.message==='consent_required')pageLifecycle?.failure(error);
+      throw error;
+    }
+    if(pageLifecycle&&!pageLifecycle.check())throw new Error('extension_disabled');
+    return res.data;
   }
   async function enqueue({items,title,author='',license,rightsConfirmed,progress=()=>{}}){
     if(rightsConfirmed!==true)throw new Error('rights_required');
@@ -40,5 +49,5 @@ globalThis.GcsSyncClient = (() => {
     try{await writer.write(JSON.stringify({id:job.id,origin:GcsPackOrigin,status:job.status==='published'?'complete':'pending',createdAt:Date.now(),files:Object.fromEntries(job.stickers.map(s=>[s.name,s.sha256]))}));await writer.close();}
     catch(e){try{await writer.abort();}catch{}throw e;}
   }
-  return {call,enqueue,writeMarker};
+  return {bindLifecycle,call,enqueue,writeMarker};
 })();

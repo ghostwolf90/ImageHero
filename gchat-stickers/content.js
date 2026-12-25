@@ -4,6 +4,7 @@
   window.__gcStickerLoaded = true;
   const lifecycle = GcsTerms.createPageLifecycle();
   if (!(await GcsTerms.waitForConsent(lifecycle)) || !lifecycle.check()) return;
+  GcsSyncClient.bindLifecycle(lifecycle);
   const active = lifecycle.check;
 
   const IMG_EXT = /\.(gif|png|jpe?g|jfif|webp|apng|avif|bmp|ico|svg)$/i;
@@ -262,13 +263,17 @@
     // independent of cloud service configuration or file-system permissions.
     try{
       const builtin=await localLibrary.load();
+      if(!active())return;
       folders=[builtin,...folders.filter(f=>!f.builtin)];
     }catch(e){
       lifecycle.failure(e);
+      if(!active())return;
       if(!folders.some(f=>f.builtin))folders.unshift({...localLibrary.folder(),error:true});
     }
+    if(!active())return;
     if(GcsPackOrigin){
       try{const packs=await GcsSyncClient.call('collection-list');
+        if(!active())return;
         const local=folders.filter(f=>!f.remote);folders=local.concat(packs.map(remoteLibrary.folder));
       }catch(e){lifecycle.failure(e);}
     }
@@ -1935,6 +1940,7 @@
   }
   try {
     if (active()) chrome.storage.onChanged.addListener(onStorageChanged);
+    lifecycle.onStop(()=>{try{chrome.storage.onChanged.removeListener(onStorageChanged);}catch{}});
   } catch (error) { lifecycle.failure(error); }
 
   // 啟動時先在背景建好索引（不跳授權），讓 ;關鍵字 可以直接用
