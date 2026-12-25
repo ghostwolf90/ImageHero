@@ -46,8 +46,8 @@ Visit the [Chrome Web Store](https://chromewebstore.google.com/detail/giabdmiapl
 
 ### Use your own stickers
 
-1. Prepare a dedicated folder containing images you love and have permission to use.
-2. Open the sticker panel and click **+** beside the category tabs to add a folder, then grant access.
+1. Open the sticker panel and select **+ Import → Local images**.
+2. Choose one or more images you have permission to use. They are saved automatically in **My stickers**, without folder setup or automatic cloud uploads.
 3. Click the chat composer, select a sticker to insert it, review the message and press Enter to send.
 
 Try typing `;happy` in the chat composer to find matching stickers. Use the arrow keys to browse, Enter or Tab to insert, and Esc to close the search.

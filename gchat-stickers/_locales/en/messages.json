@@ -831,7 +831,7 @@
     "message": "Sticker Hero · Google Chat sticker assistant"
   },
   "privacy_version": {
-    "message": "Policy version 1.7 · Extension v1.3.1"
+    "message": "Policy version 1.7 · Extension v1.3.2"
   },
   "privacy_h1": {
     "message": "Data we process"
@@ -855,7 +855,7 @@
     "message": "Storage and retention"
   },
   "privacy_p4": {
-    "message": "Settings are stored in the current Chrome profile. Google Chat folder handles are stored in the chat.google.com origin IndexedDB and Telegram import folder handles in the extension origin IndexedDB. Choose only dedicated sticker folders. Downloaded or added images remain in your chosen local folder until you delete them. You can manage retained information by clearing the token, removing folder tabs, uninstalling the extension or clearing relevant site data. Uninstalling does not delete local image files. The built-in My stickers collection is stored in extension-origin IndexedDB in the current Chrome profile, separately from the evictable cloud image cache. Delete items from the sticker panel. Uninstalling the extension or clearing its data may erase the built-in collection, but not the original files on your computer."
+    "message": "Settings are stored in the current Chrome profile. Google Chat folder handles are stored in the chat.google.com origin IndexedDB and Telegram import folder handles in the extension origin IndexedDB. Choose only dedicated sticker folders. Images downloaded or added through the external-folder feature remain in your chosen local folder until you delete them. You can manage retained information by clearing the token, removing folder tabs, uninstalling the extension or clearing relevant site data. Uninstalling does not delete local image files. The built-in My stickers collection is stored in extension-origin IndexedDB in the current Chrome profile, separately from the evictable cloud image cache. Delete items from the sticker panel. Uninstalling the extension or clearing its data may erase the built-in collection, but not the original files on your computer."
   },
   "privacy_h4": {
     "message": "Data transfer, third parties and security"
