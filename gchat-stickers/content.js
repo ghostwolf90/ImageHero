@@ -1400,8 +1400,10 @@
   }
 
   // ---------- 畫面 ----------
-  // 有分類但根目錄本身沒有貼圖時，直接顯示分類；保留原有平面資料夾行為。
-  const visibleFolders = () => folders.filter(f => !f.hasCategories || f.items.length || !f.granted || f.error);
+  // 內建本機收藏有圖片才顯示分頁；保留原有外部資料夾與線上分類的行為。
+  const visibleFolders = () => folders.filter(f => f.builtin
+    ? f.items.length > 0
+    : !f.hasCategories || f.items.length || !f.granted || f.error);
   const activeFolder = () => {
     const visible = visibleFolders();
     return visible.find(f => f.id === settings.activeTab) ||
@@ -1551,7 +1553,11 @@
     renderRecent();
     const f = activeFolder();
     if (!f) {
-      showMsg(GcsI18n.t('local_empty'), 'upload', GcsI18n.t('local_files'));
+      if (folders.some(folder => folder.builtin && folder.error)) {
+        showMsg(GcsI18n.t('local_storage_failed'), 'refresh', GcsI18n.t('refresh'));
+      } else {
+        showMsg(GcsI18n.t('local_empty'), 'upload', GcsI18n.t('local_files'));
+      }
     } else if (!f.granted) {
       showMsg(GcsI18n.t('needs_permission', f.handle.name), 'grant', GcsI18n.t('authorize'));
     } else if (f.error && f.builtin) {
