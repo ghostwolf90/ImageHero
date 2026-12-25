@@ -1,0 +1,5 @@
+# Replace locally with a random invitation secret (minimum 16 characters).
+PUBLISH_KEY=REPLACE_WITH_RANDOM_SECRET
+
+# Optional separate read-only storage status key (minimum 32 characters).
+MONITOR_KEY=

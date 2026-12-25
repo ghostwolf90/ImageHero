@@ -3,7 +3,7 @@
     "message": "貼圖英雄"
   },
   "ext_description": {
-    "message": "在 Google Chat 管理、分類、搜尋與使用已獲授權的本機貼圖，支援 GIF 動畫及 Telegram 貼圖包匯入。"
+    "message": "在 Google Chat 管理、搜尋及收藏已獲授權的貼圖，支援 GIF、Telegram 匯入及選用的線上貼圖包。"
   },
   "action_title": {
     "message": "貼圖英雄｜Telegram 貼圖包匯入"
@@ -38,8 +38,48 @@
   "local_files": {
     "message": "本機圖片"
   },
+  "local_library": {
+    "message": "我的貼圖"
+  },
+  "local_empty": {
+    "message": "選擇自己的貼圖，立即開始收藏。"
+  },
+  "local_file_too_large": {
+    "message": "單張圖片最多 20 MB。"
+  },
+  "local_library_full": {
+    "message": "本機收藏空間已滿（最多 512 MiB／2,000 張）。"
+  },
+  "local_invalid_image": {
+    "message": "無法讀取這張圖片或格式不支援。"
+  },
+  "local_storage_failed": {
+    "message": "無法讀寫本機收藏，請稍後重試。"
+  },
+  "local_import_failed": {
+    "message": "沒有可匯入的圖片。"
+  },
+  "local_import_partial": {
+    "message": "已新增 $arg1$ 張，$arg2$ 張未能匯入。",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "local_import_error": {
+    "message": "匯入失敗：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
   "upload_title": {
-    "message": "複製圖片到目前分頁的資料夾"
+    "message": "選擇圖片並儲存在本機"
   },
   "telegram_pack": {
     "message": "Telegram 貼圖包"
@@ -293,7 +333,7 @@
     }
   },
   "empty_library": {
-    "message": "透過「＋匯入」加入一個放貼圖的資料夾\n之後直接在電腦上的資料夾裡新增、刪除圖片就好\n可以加很多個，每個資料夾一個分頁"
+    "message": "按分類列旁的「＋」加入貼圖資料夾。\n之後直接在電腦的資料夾新增、刪除圖片即可。"
   },
   "needs_permission": {
     "message": "需要授權讀取「$FOLDER$」",
@@ -326,7 +366,7 @@
     }
   },
   "add_folder_first": {
-    "message": "請先按「＋匯入」→「加入資料夾」"
+    "message": "請先按分類列旁的「＋」加入資料夾。"
   },
   "image_name": {
     "message": "圖片"
@@ -791,13 +831,13 @@
     "message": "貼圖英雄 · Google Chat 貼圖助手"
   },
   "privacy_version": {
-    "message": "政策版本 1.3 · 適用於擴充功能 v1.0.4"
+    "message": "政策版本 1.7 · 適用於擴充功能 v1.3.1"
   },
   "privacy_h1": {
     "message": "我們處理的資料"
   },
   "privacy_p1": {
-    "message": "本工具提供本機圖片管理、搜尋、格式轉換和 Google Chat 貼圖插入功能。只有在您選擇專用貼圖資料夾並授權後，才會讀取所選資料夾與第一層子資料夾的圖檔和檔名。工具記住您所選的資料夾、分類、主題、按鈕圖案、釘選、最近使用、大小與條款同意資訊。選取的圖片可複製至目前貼圖資料夾，或在確認後從該資料夾刪除。 英雄任務的每日進度、使用及匯入次數、命定貼圖的本機識別資訊、經驗值及成就僅儲存在目前 Chrome 設定檔，不會傳送至開發者。"
+    "message": "本工具提供本機圖片管理、搜尋、格式轉換和 Google Chat 貼圖插入功能。「本機圖片」選取的圖檔及檔名會複製到目前 Chrome 設定檔的擴充功能 IndexedDB，不需授權資料夾，不會自動上傳。若另行選擇並授權專用資料夾，才會讀取該資料夾及第一層子資料夾的圖檔與檔名。工具記住您所選的資料夾、分類、主題、按鈕圖案、釘選、最近使用、大小與條款同意資訊。您可在本機收藏或已授權的資料夾管理及刪除圖片。 英雄任務的每日進度、使用及匯入次數、命定貼圖的本機識別資訊、經驗值及成就僅儲存在目前 Chrome 設定檔，不會傳送至開發者。"
   },
   "privacy_p2": {
     "message": "在 Google Chat 輸入分號與關鍵字時，工具讀取目前輸入框中的搜尋字串，僅用於本機貼圖匹配。圖片的轉換與縮放也於本機執行。您點選的圖片會使用 Google Chat 的原生訊息介面置入輸入框，您自行決定是否傳送。"
@@ -815,13 +855,13 @@
     "message": "儲存與保存期限"
   },
   "privacy_p4": {
-    "message": "設定保存於目前 Chrome 設定檔，Google Chat 資料夾控制代碼保存在 chat.google.com 網站原點的 IndexedDB，Telegram 匯入的資料夾控制代碼保存在擴充功能原點的 IndexedDB。請僅選擇專用貼圖資料夾。已下載或新增的圖片保存在您選擇的本機資料夾，直到您自行刪除。清除 Token、移除資料夾分頁、移除擴充功能或清除相關網站資料均可管理保存資訊。解除安裝不會刪除您的本機圖檔。"
+    "message": "設定保存於目前 Chrome 設定檔，Google Chat 資料夾控制代碼保存在 chat.google.com 網站原點的 IndexedDB，Telegram 匯入的資料夾控制代碼保存在擴充功能原點的 IndexedDB。請僅選擇專用貼圖資料夾。已下載或新增的圖片保存在您選擇的本機資料夾，直到您自行刪除。清除 Token、移除資料夾分頁、移除擴充功能或清除相關網站資料均可管理保存資訊。解除安裝不會刪除您的本機圖檔。 內建「我的貼圖」收藏的圖檔只保存在目前 Chrome 設定檔的擴充功能 IndexedDB，與雲端快取分開，不會因快取清理而刪除。可在貼圖面板刪除；移除擴充功能或清除擴充功能資料可能使內建收藏遺失，但不會刪除原始電腦檔案。"
   },
   "privacy_h4": {
     "message": "資料傳輸、第三方與安全"
   },
   "privacy_p5": {
-    "message": "此版本沒有由開發者營運的資料接收伺服器、分析或廣告程式。Google Chat 處理您透過訊息介面加入及選擇傳送的圖片。Telegram 處理使用者啟動的貼圖下載請求；該連線使用 HTTPS。相關第三方服務的資料處理由其各自的政策規範。工具不出售使用者資料，也不將資料用於個人化廣告。"
+    "message": "Google Chat 處理您透過訊息介面加入及選擇傳送的圖片。Telegram 處理使用者啟動的貼圖下載請求；該連線使用 HTTPS。相關第三方服務的資料處理由其各自的政策規範。工具不出售使用者資料，也不將資料用於個人化廣告。"
   },
   "google_privacy": {
     "message": "Google 隱私權政策"
@@ -833,7 +873,7 @@
     "message": "本擴充功能使用者資料的處理遵循"
   },
   "privacy_p6b": {
-    "message": "及其 Limited Use 要求，資料只用於提供已揭露的貼圖管理、匯入、聊天插入及英雄任務功能。"
+    "message": "及其 Limited Use 要求，資料只用於已揭露的貼圖管理、匯入、發布、收藏、聊天插入及英雄任務功能。"
   },
   "privacy_h5": {
     "message": "聯絡與更新"
@@ -931,5 +971,246 @@
   },
   "hero_switch": {
     "message": "改為收藏"
+  },
+  "pack_menu": {
+    "message": "＋貼圖 ▾"
+  },
+  "pack_title": {
+    "message": "線上貼圖包"
+  },
+  "pack_online": {
+    "message": "收藏線上貼圖包"
+  },
+  "pack_category_manage": {
+    "message": "管理目前分類"
+  },
+  "pack_manage_empty": {
+    "message": "目前沒有可管理的分享。"
+  },
+  "pack_manage_published": {
+    "message": "已發布的貼圖包"
+  },
+  "pack_publish_manage": {
+    "message": "發布／管理目前分頁"
+  },
+  "pack_not_configured": {
+    "message": "尚未設定貼圖包服務。"
+  },
+  "pack_link": {
+    "message": "貼圖包連結"
+  },
+  "pack_invalid_link": {
+    "message": "請輸入有效的貼圖英雄貼圖包連結。"
+  },
+  "pack_view": {
+    "message": "查看貼圖包"
+  },
+  "pack_close": {
+    "message": "關閉"
+  },
+  "pack_manage": {
+    "message": "管理我的發布"
+  },
+  "pack_revoke": {
+    "message": "撤回"
+  },
+  "pack_revoke_confirm": {
+    "message": "撤回後，原連結將無法再下載；已收藏的本機副本仍會保留。確定撤回？"
+  },
+  "pack_revoked": {
+    "message": "已撤回貼圖包。"
+  },
+  "pack_no_folder": {
+    "message": "請先選擇已授權且包含貼圖的分類。"
+  },
+  "pack_publish": {
+    "message": "發布貼圖包"
+  },
+  "pack_name": {
+    "message": "貼圖包名稱"
+  },
+  "pack_author": {
+    "message": "作者名稱（選填）"
+  },
+  "pack_license": {
+    "message": "授權說明（必填）"
+  },
+  "pack_publish_notice": {
+    "message": "只同步已取得分享授權的選定貼圖。知道連結的人可查看及下載。"
+  },
+  "pack_rights": {
+    "message": "我有權分享這些圖片，且已確認沒有私人或公司機密資料；同意將整包以不公開列表的連結發布。"
+  },
+  "pack_missing_fields": {
+    "message": "請確認貼圖包名稱與分享授權。"
+  },
+  "pack_preparing": {
+    "message": "驗證檔案 $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_uploading": {
+    "message": "上傳貼圖 $arg1$ / $arg2$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      },
+      "arg2": {
+        "content": "$2"
+      }
+    }
+  },
+  "pack_published": {
+    "message": "貼圖包發布完成！"
+  },
+  "pack_loading": {
+    "message": "正在讀取貼圖包…"
+  },
+  "pack_error": {
+    "message": "操作失敗：$arg1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_previous": {
+    "message": "查看目前關聯的貼圖包"
+  },
+  "privacy_packs": {
+    "message": "線上貼圖包功能為選用。明確確認再散布授權並啟用背景同步後，所選分類的原始圖片、檔名、雜湊、大小、名稱、作者及授權說明會暫存在目前 Chrome 設定檔的擴充功能 IndexedDB，未完成時保留以供續傳。Workers 驗證並只上傳缺少的圖檔至 R2，D1 儲存索引；相同圖檔共享儲存。首次分享時自動登記隨機裝置憑證，本機保存未額外加密的裝置及撤回憑證；D1 只保存裝置憑證雜湊。為防止濫用，服務依裝置及網路來源限制請求與發布額度；D1 保存以伺服器金鑰與 UTC 日期產生的網路來源雜湊（登記約 2 日、發布歷史約 7 日後由排程清理），不保存明文 IP。不傳送 Telegram Bot Token 或聊天紀錄。知道分享連結的人可下載貼圖，撤回只停用該連結；已收藏的本機副本無法遠端刪除。雲端收藏僅保存套件索引在目前 Chrome 設定檔，使用時連線取得圖片並保留有限記憶體快取。未授權分享的本機圖庫不會被自動上傳。本工具不提供分析或廣告程式，也不出售使用者資料。"
+  },
+  "terms_packs": {
+    "message": "線上貼圖包為選用功能。使用者明確確認再散布授權後，所選貼圖將在背景同步；同意讓知道連結的人下載。禁止上傳他人私密圖片、公司機密、違法或未獲授權素材。使用者可撤回分享連結，但不能遠端刪除他人已收藏的副本。首次分享會自動登記裝置，服務可能因請求頻率、發布額度、容量或濫用而限制發布。請保管裝置及撤回憑證；未確認分享的本機貼圖不會自動上傳。雲端收藏依賴網路與服務可用性。"
+  },
+  "pack_root_required": {
+    "message": "請選擇根資料夾，而非既有的子分類。"
+  },
+  "pack_sync_publish": {
+    "message": "背景同步貼圖包"
+  },
+  "pack_sync_notice": {
+    "message": "確認具有再散布授權後，所選貼圖會先在本機暫存，背景只上傳雲端缺少的圖檔。知道連結的人可下載；一般本機貼圖不會自動上傳。"
+  },
+  "pack_sync_queued": {
+    "message": "已加入背景同步佇列，可繼續聊天。"
+  },
+  "pack_sync_pending": {
+    "message": "貼圖包正在背景同步，完成後就能收藏。"
+  },
+  "pack_sync_wait": {
+    "message": "貼圖包尚未完成背景同步，這張貼圖暫時無法辨識整組來源。"
+  },
+  "pack_sync_queue": {
+    "message": "背景同步進度"
+  },
+  "pack_sync_refresh": {
+    "message": "更新狀態"
+  },
+  "pack_sync_retry": {
+    "message": "重試"
+  },
+  "pack_sync_cancel": {
+    "message": "取消同步"
+  },
+  "pack_sync_cancel_confirm": {
+    "message": "取消這個背景同步工作？本機原始貼圖不會刪除。"
+  },
+  "pack_sync_status_staging": {
+    "message": "準備中"
+  },
+  "pack_sync_status_queued": {
+    "message": "等待同步"
+  },
+  "pack_sync_status_uploading": {
+    "message": "上傳中"
+  },
+  "pack_sync_status_retry": {
+    "message": "等待重試"
+  },
+  "pack_sync_status_auth_required": {
+    "message": "等待自動裝置登記"
+  },
+  "pack_sync_status_failed": {
+    "message": "同步失敗"
+  },
+  "pack_sync_status_cancelling": {
+    "message": "取消處理中"
+  },
+  "pack_sync_status_published": {
+    "message": "已同步"
+  },
+  "pack_sync_status_cancelled": {
+    "message": "已取消"
+  },
+  "pack_cloud_readonly": {
+    "message": "這是雲端收藏，請選擇本機分類進行新增或刪除。"
+  },
+  "pack_tg_share": {
+    "message": "我有再散布授權，匯入完成後自動背景同步並允許分享整組"
+  },
+  "pack_optional_info": {
+    "message": "其他資訊（選填）"
+  },
+  "pack_sync_error_rate_limited": {
+    "message": "操作過於頻繁，稍後自動重試。"
+  },
+  "pack_sync_error_enrollment_quota_reached": {
+    "message": "裝置登記額度已達上限，稍後自動重試。"
+  },
+  "pack_sync_error_public_publish_quota_reached": {
+    "message": "已達發布或容量上限，稍後自動重試。"
+  },
+  "pack_sync_error_service_quota_reached": {
+    "message": "服務容量已達上限，稍後自動重試。"
+  },
+  "pack_sync_error_device_quota_reached": {
+    "message": "裝置額度已達上限，稍後自動重試。"
+  },
+  "pack_sync_error_device_revoked": {
+    "message": "此裝置的發布權限已停用。"
+  },
+  "pack_sync_error_public_publishing_disabled": {
+    "message": "目前暫停開放新套件發布。"
+  },
+  "pack_checking_collection": {
+    "message": "正在確認收藏狀態…"
+  },
+  "pack_sticker_count": {
+    "message": "$arg1$ 張貼圖",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download": {
+    "message": "下載"
+  },
+  "pack_downloading": {
+    "message": "正在加入貼圖包…"
+  },
+  "pack_downloaded": {
+    "message": "已加入 $arg1$ 張貼圖",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "pack_download_hint": {
+    "message": "自動加入貼圖面板，圖片使用時下載。"
+  },
+  "pack_already_saved": {
+    "message": "已擁有這組貼圖。"
+  },
+  "pack_download_failed": {
+    "message": "暫時無法加入貼圖包，請再試一次。"
   }
 }

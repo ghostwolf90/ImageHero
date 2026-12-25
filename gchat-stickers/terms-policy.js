@@ -1,6 +1,6 @@
 // 條款版本獨立於擴充功能版本；文字有實質變更時須更新此版本並重新取得同意。
 globalThis.GcsTerms = (() => {
-  const version = '1.2';
+  const version = '1.5';
   const key = 'gcsTermsAcceptance';
 
   function isAccepted(value) {
